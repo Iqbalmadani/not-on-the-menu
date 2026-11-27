@@ -204,7 +204,7 @@
       }
       NOTM.Particles.draw(ctx, NOTM.G.ambientParticles);
       NOTM.Buttons.draw(ctx, S.buttons);
-      NOTM.PaperGrain.draw(ctx, 0.05);
+      NOTM.PaperGrain.draw(ctx, 0.10);
     }
   };
 })();

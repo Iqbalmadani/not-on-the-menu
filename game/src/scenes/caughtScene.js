@@ -89,7 +89,7 @@
       ctx.textAlign = 'center';
       ctx.fillText(S.tip, 640, 570);
       NOTM.Buttons.draw(ctx, S.buttons);
-      NOTM.PaperGrain.draw(ctx, 0.05);
+      NOTM.PaperGrain.draw(ctx, 0.10);
     }
   };
 })();

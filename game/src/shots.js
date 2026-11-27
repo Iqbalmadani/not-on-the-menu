@@ -56,7 +56,9 @@
         run2.hank.followT = 1;
         run2.pip.x = 460; run2.pip.state = 'slide'; run2.pip.slideT = 0.4;
         run2.knives.push(NOTM.Knife.create(560, 540, 'head'));
-        NOTM.FloatText.add(run2.texts, run2.pip.x + 60, 300, 'CLOSE SHAVE! +100', '#F2B33D', 56);
+        // Q5 stamp: 56 px, starburst + tilt + scale-pop, 100 px above Pip,
+        // outside the lane (y 400, lane starts at 430).
+        NOTM.FloatText.add(run2.texts, run2.pip.x + 60, 400, 'CLOSE SHAVE! +100', '#FFF3D6', 56, { stamp: true, max: 1.2 });
         run2.obstacles.push(NOTM.Obstacles.create('scarecrow', 960, run2.rng));
         run2.obstacles.push(NOTM.Obstacles.create('pumpkin', 1100, run2.rng));
       } else if (shot === 'escaped') {

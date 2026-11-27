@@ -207,7 +207,7 @@
             run.shaves++;
             run.score += 100;
             run.slowT = 0.2;
-            NOTM.FloatText.add(run.texts, pip.x + 40, pip.y - 90, 'CLOSE SHAVE! +100', '#F2B33D', 26);
+            NOTM.FloatText.add(run.texts, pip.x + 40, pip.y - 200, 'CLOSE SHAVE! +100', '#FFF3D6', 56, { stamp: true, max: 1.2 });
             NOTM.SFX.closeShave();
           }
         }
@@ -333,6 +333,18 @@
         ctx.fillStyle = 'rgba(31,42,74,.35)';
         ctx.fillRect(0, 460, 1280, 140);
       }
+      // Long shadows (Q5, cornfield only): the low sun is on the RIGHT, so every
+      // silhouette's shadow falls LEFT, sheared and squashed. Drawn under the
+      // entities, on top of the ground.
+      if (run.zone === 2) {
+        NOTM.Cornfield.longShadow(ctx, run.pip.x, GY, 60, 120);
+        NOTM.Cornfield.longShadow(ctx, run.hank.x, GY, 80, 200);
+        for (var ls = 0; ls < run.obstacles.length; ls++) {
+          var lob = run.obstacles[ls];
+          if (lob.type === 'pumpkin') NOTM.Cornfield.longShadow(ctx, lob.x, GY, 70, 70);
+          if (lob.type === 'scarecrow') NOTM.Cornfield.longShadow(ctx, lob.x, GY, 60, 130);
+        }
+      }
       // Entities, each with a contact shadow on the lane (Q3) and a sticker outline
       // (Q3) so the characters pop on dark backgrounds. Pip's shadow shrinks and
       // fades with altitude.
@@ -383,7 +395,7 @@
       NOTM.Lighting.grade(ctx, z.grade, z.gradeAlpha * run.gradeT, 'multiply');
       NOTM.Lighting.vignette(ctx, 0.28);
       NOTM.Lighting.dangerPulse(ctx, t, run.meter);
-      NOTM.PaperGrain.draw(ctx, 0.05);
+      NOTM.PaperGrain.draw(ctx, 0.10);
       NOTM.HUD.draw(ctx, run);
       if (run.paused) {
         ctx.save();
@@ -411,9 +423,8 @@
           ctx.beginPath(); ctx.arc(1062, 118, 10, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(1096, 142, 7, 0, Math.PI * 2); ctx.fill();
         } else if (zone === NOTM.Zones[2]) {
-          ctx.fillStyle = '#F2B33D';
-          ctx.beginPath(); ctx.arc(1020, 400, 70, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
+          // Cornfield sunset: cloud bands, hills, big half-sunk sun (Q5).
+          NOTM.Cornfield.sky(ctx);
         } else if (zone === NOTM.Zones[1]) {
           ctx.fillStyle = '#F2B33D';
           ctx.beginPath(); ctx.arc(150, 150, 46, 0, Math.PI * 2); ctx.fill();
@@ -446,11 +457,8 @@
         ctx.restore();
         ctx.restore();
       } else if (z === 2) {
-        // Cornfield: corn rows on the horizon.
-        ctx.fillStyle = '#6B4129';
-        NOTM.Parallax.tile(ctx, 60, sc * 0.2, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x + 8, 500); ctx.lineTo(x + 16, GY); ctx.closePath(); ctx.fill();
-        });
+        // Cornfield far field: hazy stalk rows (Q5).
+        NOTM.Cornfield.farField(ctx, sc);
       } else {
         // Forest: pine silhouettes.
         ctx.fillStyle = '#241E3A';
@@ -476,13 +484,11 @@
           ctx.fillRect(x + 10, 560, 120, 10);
         });
       } else if (z === 2) {
-        // Scarecrow + fence posts in the middle distance.
-        ctx.fillStyle = '#6B4129';
-        NOTM.Parallax.tile(ctx, 520, sc * 0.4, function (x) {
-          ctx.fillRect(x, 440, 8, 160);
-          ctx.fillRect(x - 30, 480, 68, 8);
-          ctx.beginPath(); ctx.arc(x + 4, 428, 14, 0, Math.PI * 2); ctx.fill();
-        });
+        // Cornfield mid field: olive-gold stalks with ears behind the lane (Q5),
+        // plus the new scarecrow (burlap head, straw hat, plaid shirt) standing
+        // in the middle distance.
+        NOTM.Cornfield.midField(ctx, sc);
+        NOTM.Cornfield.scarecrow(ctx, 960 - (sc * 0.4 % 1280), GY, 1);
       } else {
         // Birch trunks.
         ctx.fillStyle = '#C9C9B8';
@@ -509,6 +515,20 @@
             ctx.fillRect(px, GY + gy * 50, cell, 50);
           }
         }
+      } else if (run.zone === 2) {
+        // Cornfield: tilled rows (furrows) instead of a flat brown band (Q10-4).
+        ctx.fillStyle = z.ground;
+        ctx.fillRect(0, GY, 1280, 120);
+        ctx.fillStyle = z.groundDark;
+        ctx.fillRect(0, GY, 1280, 10);
+        ctx.strokeStyle = 'rgba(59,35,20,.4)'; ctx.lineWidth = 4;
+        NOTM.Parallax.tile(ctx, 70, sc, function (x) {
+          ctx.beginPath(); ctx.moveTo(x, GY + 20); ctx.lineTo(x - 30, GY + 110); ctx.stroke();
+        });
+        ctx.fillStyle = 'rgba(59,35,20,.2)';
+        NOTM.Parallax.tile(ctx, 90, sc, function (x) {
+          ctx.fillRect(x, 660, 34, 5);
+        });
       } else {
         ctx.fillStyle = z.ground;
         ctx.fillRect(0, GY, 1280, 120);
@@ -554,12 +574,9 @@
           ctx.beginPath(); ctx.moveTo(x, 720); ctx.lineTo(x + 8, 660); ctx.lineTo(x + 16, 720); ctx.closePath(); ctx.fill();
         });
       } else if (z === 2) {
-        // Corn stalks looming in the foreground.
-        ctx.fillStyle = '#4A2E18';
-        NOTM.Parallax.tile(ctx, 120, sc * 1.6, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, 720); ctx.lineTo(x + 14, 420); ctx.lineTo(x + 28, 720); ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(x + 14, 470, 26, 8, -0.6, 0, Math.PI * 2); ctx.fill();
-        });
+        // Cornfield foreground silhouettes: giant stalks arcing in from the
+        // corners, center band kept clear (Q5).
+        NOTM.Cornfield.foreground(ctx, sc);
       } else {
         // Pine branches overhead.
         ctx.fillStyle = '#171226';

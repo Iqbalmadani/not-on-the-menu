@@ -177,7 +177,7 @@
         NOTM.Paper.storyText(ctx, 'Press SPACE or click PLAY', 640, 440, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
         ctx.globalAlpha = 1;
       }
-      NOTM.PaperGrain.draw(ctx, 0.05);
+      NOTM.PaperGrain.draw(ctx, 0.10);
     }
   };
 })();

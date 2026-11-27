@@ -98,8 +98,8 @@
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 4;
       if (!opts.noStroke) {
-        ctx.lineWidth = Math.max(5, size / 7);
-        ctx.strokeStyle = OUTLINE;
+        ctx.lineWidth = opts.strokeW || Math.max(5, size / 7);
+        ctx.strokeStyle = opts.stroke || OUTLINE;
         ctx.lineJoin = 'round';
         ctx.strokeText(text, x, y);
       }

@@ -61,7 +61,7 @@
       ctx.fillStyle = '#7A8B3A';
       ctx.fillText('Corn +10 x combo · Golden feather +1 life · Pumpkin pie = turbo!', 300, 550);
       NOTM.Buttons.draw(ctx, NOTM.HowToPlayScene.buttons);
-      NOTM.PaperGrain.draw(ctx, 0.05);
+      NOTM.PaperGrain.draw(ctx, 0.10);
     }
   };
 })();

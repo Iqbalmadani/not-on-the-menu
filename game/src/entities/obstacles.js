@@ -111,13 +111,10 @@
           ctx.beginPath(); ctx.moveTo(0, -h); ctx.quadraticCurveTo(4, -h - 12, 10, -h - 10); ctx.stroke();
           break;
         case 'scarecrow':
-          ctx.fillStyle = '#8A5A3B';
-          ctx.fillRect(-4, -h, 8, h);
-          ctx.fillRect(-26, -h + 26, 52, 8);
-          P.circle(ctx, 0, -h - 2, 14, '#F2B33D', 3);
-          ctx.fillStyle = '#B5432F';
-          ctx.beginPath(); ctx.moveTo(-16, -h - 12); ctx.lineTo(16, -h - 12); ctx.lineTo(0, -h - 26); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2.5; ctx.stroke();
+          // The real scarecrow (Q5): burlap head, straw hat, plaid-patch shirt,
+          // straw tufts at the wrists — not a signpost. Scaled to the obstacle's
+          // 130 px height (the mid-layer set piece is the full 230 px).
+          NOTM.Cornfield.scarecrow(ctx, 0, 0, 0.55);
           break;
         case 'pipe':
           P.rrect(ctx, -w / 2, -h, w, h, 12, '#7A8B8A', 3);
