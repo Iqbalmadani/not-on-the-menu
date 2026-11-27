@@ -81,16 +81,14 @@
       else ctx.scale(2 - sq > 1.15 ? 1.15 : (2 - sq), sq);
       var tint = pip.tint || null;
       var tailCols = tint && tint.tail ? tint.tail : ['#B5432F', '#F2B33D', '#8A5A3B', '#B5432F', '#F2B33D', '#8A5A3B', '#B5432F'];
-      var spread = pip.fanFlare ? 1.35 : (pip.state === 'glide' ? 1.25 : 1);
       for (var i = 0; i < 7; i++) {
-        // tail fan — never drooping under him.
-        var a = pip.fanFlare ? (-1.5 + i * 0.25) : (-0.9 + i * 0.3) * spread;
-        var len = 44 + (i === 3 ? 8 : 0);
+        var a = -i * 0.26, len = 60 + (i === 3 ? 10 : 0);
         ctx.save();
-        ctx.rotate(a);
-        ctx.translate(-len * 0.45, -8);
-        P.ellipse(ctx, 0, 0, len * 0.5, 9, 0, tailCols[i], 2.5);
-        P.ellipse(ctx, -len * 0.42, 0, 8, 6, 0, '#FFF3D6', 2);
+        ctx.translate(-16, -30); ctx.rotate(a);
+        ctx.beginPath(); ctx.ellipse(0, -len * .5, 9, len * .5, 0, 0, 7);
+        ctx.fillStyle = tailCols[i]; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#3B2314'; ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, -len * .87, 6, 8, 0, 0, 7);
+        ctx.fillStyle = '#FFF3D6'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
         ctx.restore();
       }
       ctx.beginPath();

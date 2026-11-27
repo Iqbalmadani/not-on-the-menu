@@ -77,8 +77,22 @@
       if (jx > 820 && jx < 1040) continue;
       stalk(ctx, jx, GY, h, rng, { color: '#6B5A2A', outline: true, ear: true });
     }
-    ctx.fillStyle = 'rgba(244,166,160,.75)';
-    ctx.fillRect(0, GY - 220, 1280, 220);
+    var hz = ctx.createLinearGradient(0, 330, 0, 430);
+    hz.addColorStop(0, 'rgba(244,166,160,0)');
+    hz.addColorStop(1, 'rgba(244,166,160,.75)');
+    ctx.fillStyle = hz;
+    ctx.fillRect(0, 330, 1280, 270);
+    var sx = 930, sy = 300;
+    var rings = [0.3, 0.2, 0.1];
+    for (var r = 0; r < 3; r++) {
+      ctx.fillStyle = 'rgba(242,179,61,' + rings[r] + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, 110 + (r + 1) * 36, 0, Math.PI * 2); ctx.fill();
+    }
+    var sg = ctx.createRadialGradient(sx, sy - 30, 10, sx, sy, 110);
+    sg.addColorStop(0, '#FFD27A'); sg.addColorStop(1, '#F2B33D');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(sx, sy, 110, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
     ctx.restore();
   }
   // and the stamp are never crossed.
@@ -108,7 +122,7 @@
         for (var l = 0; l < 6; l++) {
           var ly = -s.h * (0.3 + (l / 6) * 0.6);
           var side = l % 2 === 0 ? 1 : -1;
-          var len = Math.min(140, 100 + rng() * 60);
+          var len = 60 + rng() * 30;
           fc.beginPath();
           fc.moveTo(0, ly);
           fc.quadraticCurveTo(side * len * 0.5, ly - 60, side * len, ly - 100);
@@ -153,17 +167,6 @@
     ctx.quadraticCurveTo(320, GY - 90, 640, GY - 30);
     ctx.quadraticCurveTo(960, GY - 80, 1280, GY - 20);
     ctx.lineTo(1280, GY); ctx.closePath(); ctx.fill();
-    var sx = 930, sy = 300;
-    var rings = [0.3, 0.2, 0.1];
-    for (var r = 0; r < 3; r++) {
-      ctx.fillStyle = 'rgba(242,179,61,' + rings[r] + ')';
-      ctx.beginPath(); ctx.arc(sx, sy, 110 + (r + 1) * 36, 0, Math.PI * 2); ctx.fill();
-    }
-    var sg = ctx.createRadialGradient(sx, sy - 30, 10, sx, sy, 110);
-    sg.addColorStop(0, '#FFD27A'); sg.addColorStop(1, '#F2B33D');
-    ctx.fillStyle = sg;
-    ctx.beginPath(); ctx.arc(sx, sy, 110, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#5B3A6B';
     ctx.beginPath();
     ctx.moveTo(880, GY);

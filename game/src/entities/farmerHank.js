@@ -108,10 +108,10 @@
       ctx.restore();
       ctx.restore();
       if (winding) {
-        // the silhouette against the sky — never against his body.
         ctx.save();
-        ctx.strokeStyle = '#8A5A3B'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.strokeStyle = '#B5432F'; ctx.lineWidth = 18; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(30, -88); ctx.lineTo(-8, -118); ctx.stroke();
+        P.circle(ctx, -8, -118, 11, '#E8B48A', 3);
         ctx.translate(-8, -118);
         ctx.rotate(-1.92);
         var bg = ctx.createLinearGradient(0, -8, 0, 8);
@@ -139,10 +139,6 @@
       ctx.translate(-30, -88); ctx.rotate(0.5 - Math.sin(hank.phase) * 0.25);
       ctx.strokeStyle = '#8A5A3B'; ctx.lineWidth = 6; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-16, 10); ctx.stroke();
-      ctx.strokeStyle = '#C8CCD4'; ctx.lineWidth = 2.5;
-      for (var t = -1; t <= 1; t++) {
-        ctx.beginPath(); ctx.moveTo(-16 + t * 4, 10); ctx.lineTo(-22 + t * 5, 24); ctx.stroke();
-      }
       ctx.restore();
       P.circle(ctx, 0, -112, 23, '#E8B48A', 3);
       P.circle(ctx, 10, -108, 6, '#D9342B', 2);

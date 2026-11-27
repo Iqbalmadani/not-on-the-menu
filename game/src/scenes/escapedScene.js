@@ -8,8 +8,8 @@
     tail: ['#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B']
   };
   var FLOCK = [
-    { x: 600, y: 610, s: 1.0 }, { x: 690, y: 640, s: 1.5 }, { x: 930, y: 606, s: 1.2 },
-    { x: 1010, y: 636, s: 1.8 }, { x: 1100, y: 614, s: 1.35 }, { x: 1190, y: 642, s: 1.1 }
+    { x: 560, y: 540, s: 1.0 }, { x: 640, y: 570, s: 1.3 }, { x: 980, y: 536, s: 1.2 },
+    { x: 1060, y: 566, s: 1.5 }, { x: 1140, y: 544, s: 1.1 }, { x: 1210, y: 572, s: 1.0 }
   ];
   NOTM.EscapedScene = {
     stats: null, t: 0, buttons: null, fireflies: null,
@@ -70,28 +70,28 @@
       for (var ci = 0; ci < craters.length; ci++) {
         ctx.beginPath(); ctx.arc(craters[ci][0], craters[ci][1], craters[ci][2], 0, Math.PI * 2); ctx.fill();
       }
-      for (var fx = 40; fx < 1280; fx += 170) S.pine(ctx, fx, 624, 190, '#3A3260');
-      var fog = ctx.createLinearGradient(0, 300, 0, 624);
+      for (var fx = 40; fx < 1280; fx += 170) S.pine(ctx, fx, 585, 190, '#3A3260');
+      var fog = ctx.createLinearGradient(0, 300, 0, 585);
       fog.addColorStop(0, 'rgba(168,200,224,0)'); fog.addColorStop(1, 'rgba(168,200,224,.28)');
-      ctx.fillStyle = fog; ctx.fillRect(0, 300, 1280, 324);
-      for (var nx = -20; nx < 1300; nx += 260) S.pine(ctx, nx, 624, 300, '#241E3A');
-      var gnd = ctx.createLinearGradient(0, 624, 0, 720);
+      ctx.fillStyle = fog; ctx.fillRect(0, 300, 1280, 285);
+      for (var nx = -20; nx < 1300; nx += 260) S.pine(ctx, nx, 585, 300, '#241E3A');
+      var gnd = ctx.createLinearGradient(0, 585, 0, 720);
       gnd.addColorStop(0, '#5E7A2A'); gnd.addColorStop(1, '#3A4A1A');
-      ctx.fillStyle = gnd; ctx.fillRect(0, 624, 1280, 96);
+      ctx.fillStyle = gnd; ctx.fillRect(0, 585, 1280, 135);
       ctx.fillStyle = '#7A8B3A';
       for (var gx = 0; gx < 1280; gx += 70) {
-        ctx.beginPath(); ctx.moveTo(gx, 624); ctx.lineTo(gx + 8, 606); ctx.lineTo(gx + 16, 624); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(gx, 585); ctx.lineTo(gx + 8, 567); ctx.lineTo(gx + 16, 585); ctx.fill();
       }
       ctx.save();
-      ctx.translate(800, 600);
+      ctx.translate(800, 530);
       ctx.fillStyle = '#8A5A3B';
-      ctx.beginPath(); ctx.roundRect(-160, 0, 320, 30, 14); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-160, 0, 320, 55, 14); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
       ctx.fillStyle = '#C9A86B';
-      ctx.beginPath(); ctx.ellipse(160, 15, 12, 15, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(160, 27, 12, 22, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#8A5A3B'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(160, 15, 8, 10, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(160, 15, 4, 5, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(160, 27, 8, 14, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(160, 27, 4, 7, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#7A8B3A';
       ctx.beginPath(); ctx.ellipse(-100, 2, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(40, 1, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
@@ -109,7 +109,7 @@
         ctx.restore();
       }
       ctx.save();
-      ctx.translate(800, 600);
+      ctx.translate(800, 530);
       ctx.scale(2.8, 2.8);
       NOTM.Pip.draw(ctx, {
         x: 0, y: 0, state: 'flap', squash: 1, phase: S.t * 4,
@@ -160,14 +160,14 @@
         ctx.textAlign = 'left';
       }
       ctx.save();
-      ctx.translate(470, 300);
+      ctx.translate(500, 268);
       ctx.fillStyle = '#F2B33D';
-      ctx.beginPath(); ctx.arc(0, 0, 55, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = '#B5432F';
-      ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#FFF3D6'; ctx.lineWidth = 2; ctx.stroke();
-      NOTM.Paper.storyText(ctx, st.rank, 0, 2, 52, { fill: '#FFF3D6' });
+      NOTM.Paper.storyText(ctx, st.rank, 0, 2, 47, { fill: '#FFF3D6' });
       ctx.restore();
       if (st.newBest) {
         ctx.save();
@@ -182,9 +182,13 @@
       if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('dev')) {
         var boxes = [
           { x: 70, y: 103, w: 380, h: 84, l: 'stamp' }, { x: 64, y: 212, w: 240, h: 20, l: 'subtitle' },
-          { x: 125, y: 251, w: 170, h: 38, l: 'ribbon' }, { x: 455, y: 285, w: 30, h: 30, l: 'medal' }
+          { x: 125, y: 251, w: 170, h: 38, l: 'ribbon' }, { x: 450, y: 218, w: 100, h: 100, l: 'medal' }
         ];
-        for (var r = 0; r < 5; r++) boxes.push({ x: 92, y: 314 + r * 44, w: 336, h: 22, l: 'row' + r });
+        ctx.font = '700 22px "Trebuchet MS", system-ui, sans-serif';
+        for (var r = 0; r < 5; r++) {
+          boxes.push({ x: 92, y: 314 + r * 44, w: ctx.measureText(rows[r][0]).width, h: 22, l: 'lab' + r });
+          boxes.push({ x: 428 - ctx.measureText(rows[r][1]).width, y: 314 + r * 44, w: ctx.measureText(rows[r][1]).width, h: 22, l: 'val' + r });
+        }
         boxes.push({ x: 60, y: 600, w: 240, h: 64, l: 'again' }, { x: 320, y: 600, w: 140, h: 64, l: 'menu' });
         NOTM.Paper.checkBoxes(boxes);
       }
