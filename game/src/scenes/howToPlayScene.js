@@ -1,5 +1,4 @@
 // How to Play: a paper panel with drawn keycaps, obstacle icons and pickup icons,
-// each with a one-line caption. BACK returns to the title.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

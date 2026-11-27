@@ -1,12 +1,11 @@
 // Keyboard + mouse input. Jump / flap / glide on Space, W, Up or left mouse (hold to glide);
-// slide on S, Down or right mouse (hold); P / Esc pauses, R restarts, M mutes, F2 freezes a frame.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
   var held = {};
   var justPressed = {};
   var mouse = { x: 0, y: 0, left: false, right: false, clicked: null, clickedButton: null };
-  var jumpBuf = 0; // buffered jump press, forgiving a few frames of early input
+  var jumpBuf = 0;
   var JUMP_KEYS = { Space: 1, KeyW: 1, ArrowUp: 1 };
   var SLIDE_KEYS = { KeyS: 1, ArrowDown: 1 };
 

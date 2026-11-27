@@ -1,12 +1,11 @@
 // Spawn director: picks hand-designed chunks for the current zone and spaces them so the
-// player always has a fair reaction window. Also sprinkles rare bonus pickups in the gaps.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
   var PX_PER_M = 24;
   NOTM.SpawnDirector = {
     reset: function (run) {
-      run.nextSpawnAt = 30; // first obstacle after a gentle 30 m warm-up
+      run.nextSpawnAt = 30;
       run.lastChunkEnd = 0;
     },
     update: function (run, dt) {

@@ -1,6 +1,4 @@
 // 5-layer parallax: sky -> far shapes -> mid shapes -> gameplay ground -> fast foreground
-// silhouettes. Each zone supplies its own layer painters; layers scroll at different rates
-// so screenshots read as deep, cinematic scenes instead of a flat runner.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

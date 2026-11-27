@@ -1,12 +1,9 @@
 // The Runaway Oven: the zone-4 climax. Hank kicks an oven loose and it rolls downhill
-// on its own wheels, faster than the world scrolls, straight at Pip — jump it. It shows
-// up exactly twice, at ~1,680 m and ~1,860 m, so the last stretch of the escape is a
-// two-beat finale before the finish line.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
   NOTM.RunawayOven = {
-    ROLL: 130, // extra px/s beyond the world scroll: it closes on Pip
+    ROLL: 130,
     create: function (x) {
       return { x: x, w: 110, h: 130, type: 'runaway', wheelA: 0, smokeT: 0 };
     },
@@ -27,7 +24,7 @@
       var GY = NOTM.C.GROUND_Y;
       ctx.save();
       ctx.translate(ro.x, GY);
-      ctx.rotate(0.06); // leaning forward, gathering speed
+      ctx.rotate(0.06);
       ctx.save();
       ctx.strokeStyle = 'rgba(255,243,214,.45)'; ctx.lineWidth = 3;
       for (var sl = 0; sl < 3; sl++) {

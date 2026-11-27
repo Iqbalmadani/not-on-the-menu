@@ -1,8 +1,4 @@
 // The oven (P4): a real APPLIANCE, not a black TV. Two-tone body, chrome bands,
-// 4 knobs on the top strip, 2 burners on the cooktop edge, 4 short legs, and a door
-// window that glows with 3 flame tongues while blasting. The heat cone comes out of
-// the oven's left edge at door height, 240 px long. 200 wide x 190 tall on screen.
-// The climax variant (Runaway Oven) lives in runawayOven.js.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -34,7 +30,6 @@
       ctx.save();
       ctx.translate(o.x + shakeX, GY);
       if (o.state === 'burst') {
-        // Heat cone: out of the left edge at door height, 240 px long.
         var g = ctx.createLinearGradient(-w / 2, 0, -w / 2 - 240, 0);
         g.addColorStop(0, 'rgba(242,179,61,.95)');
         g.addColorStop(0.6, 'rgba(232,119,46,.75)');
@@ -55,25 +50,20 @@
         }
         ctx.restore();
       }
-      // Two-tone body: lighter steel on top, dark iron below.
       var bg = ctx.createLinearGradient(0, -h, 0, 0);
       bg.addColorStop(0, '#4A4545'); bg.addColorStop(1, '#2E2A2A');
       P.rrect(ctx, -w / 2, -h, w, h, 10, bg, 3);
-      // Chrome bands top and bottom.
       ctx.fillStyle = '#C9C9C9';
       ctx.fillRect(-w / 2, -h, w, 8);
       ctx.fillRect(-w / 2, -14, w, 8);
-      // Top strip: 4 round knobs, cream/red alternating.
       for (var k = 0; k < 4; k++) {
         ctx.fillStyle = k % 2 ? '#B5432F' : '#FFF3D6';
         ctx.beginPath(); ctx.arc(-60 + k * 40, -h + 20, 6, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.stroke();
       }
-      // 2 burner ellipses on the cooktop edge.
       ctx.fillStyle = '#1F1A1A';
       ctx.beginPath(); ctx.ellipse(-w / 4, -h + 4, 22, 4, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(w / 4, -h + 4, 22, 4, 0, 0, Math.PI * 2); ctx.fill();
-      // Door window: glows orange with 3 flame tongues while blasting.
       var lit = o.state === 'burst' || (o.state === 'telegraph' && Math.floor(o.flash * 10) % 2 === 0);
       var wg = ctx.createLinearGradient(0, -h * 0.78, 0, -h * 0.42);
       wg.addColorStop(0, lit ? '#F2B33D' : '#5A4632');
@@ -86,7 +76,6 @@
           ctx.beginPath(); ctx.moveTo(fx - 8, -h * 0.5); ctx.quadraticCurveTo(fx, -h * 0.5 - fh, fx + 8, -h * 0.5); ctx.closePath(); ctx.fill();
         }
       }
-      // 3 steam puffs on the telegraph.
       if (o.state === 'telegraph') {
         ctx.fillStyle = 'rgba(255,243,214,.8)';
         for (var s = 0; s < 3; s++) {
@@ -94,7 +83,6 @@
           ctx.beginPath(); ctx.arc(-40 + s * 40, sy, 7 - s, 0, Math.PI * 2); ctx.fill();
         }
       }
-      // 4 short legs.
       ctx.fillStyle = '#2E2A2A';
       ctx.fillRect(-w / 2 + 8, 0, 14, 12);
       ctx.fillRect(-w / 2 + 62, 0, 14, 12);

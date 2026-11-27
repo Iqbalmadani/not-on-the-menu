@@ -1,5 +1,4 @@
 // Drawn HUD icons (Q8): every icon is a shape, never emoji, so it renders identically
-// everywhere. Corn ear, Pip face, Hank face/hat, and the four zone medallion symbols.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -14,8 +13,6 @@
       ctx.fillStyle = '#7A8B3A';
       ctx.beginPath(); ctx.moveTo(-6, 2); ctx.lineTo(-13, 12); ctx.lineTo(-3, 9); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(6, 2); ctx.lineTo(13, 12); ctx.lineTo(3, 9); ctx.closePath(); ctx.fill();
-      // Kernels only, no solid gold oval behind them — the oval read as a "0"
-      // next to the counter ("0x34"). Gold dots in the cob shape, brown edge.
       ctx.fillStyle = '#F2B33D';
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 1;
       for (var r = 0; r < 6; r++) {

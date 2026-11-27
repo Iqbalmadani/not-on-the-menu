@@ -1,5 +1,4 @@
 // Pip the turkey: auto-runner physics (variable jump, one flap, glide, slide), squash and
-// stretch, and the full papercraft drawing with the 7-feather fan tail — his signature.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -69,7 +68,7 @@
       return { x: pip.x - 30, y: pip.y - 96, w: 60, h: 96 };
     },
     draw: function (ctx, pip, run) {
-      if (pip.invT > 0 && Math.floor(pip.invT * 12) % 2 === 0) return; // hit blink
+      if (pip.invT > 0 && Math.floor(pip.invT * 12) % 2 === 0) return;
       var P = NOTM.Paper;
       ctx.save();
       ctx.translate(pip.x, pip.y);
@@ -79,12 +78,11 @@
       if (pip.spinT > 0) ctx.rotate((0.5 - pip.spinT) * 6);
       var sq = pip.squash;
       if (pip.state === 'slide') ctx.scale(1.3, 0.55);
-      else ctx.scale(2 - sq > 1.15 ? 1.15 : (2 - sq), sq); // squash & stretch
+      else ctx.scale(2 - sq > 1.15 ? 1.15 : (2 - sq), sq);
       var tint = pip.tint || null;
       var tailCols = tint && tint.tail ? tint.tail : ['#B5432F', '#F2B33D', '#8A5A3B', '#B5432F', '#F2B33D', '#8A5A3B', '#B5432F'];
       var spread = pip.fanFlare ? 1.35 : (pip.state === 'glide' ? 1.25 : 1);
       for (var i = 0; i < 7; i++) {
-        // fanFlare (celebration): the 7 feathers fan UP and behind, like the title's
         // tail fan — never drooping under him.
         var a = pip.fanFlare ? (-1.5 + i * 0.25) : (-0.9 + i * 0.3) * spread;
         var len = 44 + (i === 3 ? 8 : 0);

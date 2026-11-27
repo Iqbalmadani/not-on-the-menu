@@ -1,6 +1,4 @@
 // Generic obstacles: every zone's hazards in one table. Kinds: 'jump' (clear it in the
-// air), 'slide' (duck under it), 'mud' (slows you, feeds Hank), 'crosser' (walks across
-// the lane), 'diver' (swoops to head height), 'river' (water gap with stepping stones).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

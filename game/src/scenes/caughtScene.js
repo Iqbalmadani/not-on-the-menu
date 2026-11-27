@@ -1,6 +1,4 @@
 // CAUGHT! end screen: the Thanksgiving table. Pip sits in the roasting pan wearing
-// paper frills, grumpy, while Hank grins with fork and knife (never cutting). Funny,
-// never gory. A random tip and the distance from freedom.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

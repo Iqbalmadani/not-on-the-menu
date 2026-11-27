@@ -1,5 +1,4 @@
 // All game sound effects, built on the synth. Gobble is three square-wave chirps with
-// ~20 Hz frequency wobble; corn dings climb the pentatonic scale with the combo.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

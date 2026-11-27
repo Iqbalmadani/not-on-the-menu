@@ -1,7 +1,4 @@
 // Paper menu buttons (Q7): cream fill, 3 px brown outline, radius 14, white top
-// highlight, 5 px "paper thickness" shadow underneath. Dark text on cream with NO
-// stroke (the stroke is what made button text mushy). PLAY 34 px / 80 tall, secondary
-// 22-24 px / 64 tall; width auto-fits text + 72 px padding when opts.autoW is set.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

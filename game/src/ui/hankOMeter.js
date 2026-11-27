@@ -1,6 +1,4 @@
 // HANK-O-METER (Q8): the chase as a bar. Hank's face at the left end, Pip's face at
-// the right end, 12 px bar, 14 px below the route bar block. No text labels — the
-// faces say it. Hank's x on screen already shows it (see farmerHank.js).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

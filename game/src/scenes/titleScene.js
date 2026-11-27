@@ -1,12 +1,4 @@
 // Title screen (Q6): blue-hour sky, three columns — the farmhouse LEFT bleeding off
-// the edge, the menu (buttons on a hanging wooden signboard) CENTER, the pumpkin
-// patch + a 3x bigger Pip RIGHT bleeding off — and the warm lit window as the
-// strongest contrast in the frame. No sun (saved for the cornfield).
-//
-// The static scenery (sky, house, fence, signboard, pumpkin mound, tail fan, ground)
-// is pre-rendered once to an offscreen canvas at enter(); only the animated bits
-// (Hank's arm, glint, chimney smoke, Pip's peek + blink + sweat drop, leaves, logo)
-// are painted every frame.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -80,7 +72,6 @@
       ctx.fillStyle = '#5E4030';
       ctx.fillRect(294, 222, 38, 12);
       ctx.strokeRect(294, 222, 38, 12);
-      // Window 150x120 (P4): the warm lit window, Hank's silhouette big inside it.
       var glow = ctx.createRadialGradient(155, 460, 10, 155, 460, 170);
       glow.addColorStop(0, 'rgba(255,220,140,.5)'); glow.addColorStop(1, 'rgba(255,220,140,0)');
       ctx.fillStyle = glow; ctx.fillRect(-15, 290, 340, 340);
@@ -119,8 +110,6 @@
       ctx.strokeStyle = 'rgba(59,35,20,.3)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#7A8B3A';
       for (var gx = 0; gx < 1280; gx += 90) { ctx.beginPath(); ctx.moveTo(gx, 620); ctx.lineTo(gx + 12, 600); ctx.lineTo(gx + 24, 620); ctx.fill(); }
-      // Signboard (P4): beam = board width + 12 (352), whole sign lifted 30 px so
-      // its base sits on the grass (y 690) with a contact shadow + 2 grass tufts.
       ctx.fillStyle = '#6B4129';
       ctx.fillRect(464, 398, 352, 14);
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(464, 398, 352, 14);
@@ -203,8 +192,6 @@
         ctx.beginPath(); ctx.arc(313 + ph * 26, 218 - ph * 90, 8 + ph * 14, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
-      // Hank's silhouette in the window (P4): ~1.8x bigger — hat brim, curled
-      // moustache profile, a raised knife with a 16 px glint star. The knife joke
       // must read at thumbnail size.
       ctx.fillStyle = '#3B2314';
       ctx.beginPath(); ctx.arc(150, 468, 42, 0, Math.PI * 2); ctx.fill();

@@ -1,7 +1,4 @@
 // Game bootstrap + main loop. Logical canvas 1280x720, scaled to the window with letterbox
-// and devicePixelRatio sharpness. Fixed 60 Hz timestep for updates; the loop also owns the
-// pause-on-tab-hide, the ?seed= / ?zone= / ?shot= dev params, and the #status line that
-// playtests read. Classic scripts only: the game must open from file:// with no modules.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -18,7 +15,7 @@
     shotStage: null, shotStaged: false
   };
   NOTM.G = G;
-  window.NOTM = NOTM; // debug + playtest handle
+  window.NOTM = NOTM;
 
   NOTM.Scenes.register('title', NOTM.TitleScene);
   NOTM.Scenes.register('howto', NOTM.HowToPlayScene);

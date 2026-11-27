@@ -1,5 +1,4 @@
 // Per-zone color grading, rim light and vignette. Zones crossfade their grade over ~2 s
-// when the run enters them, so each zone of the escape feels like a different time of day.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

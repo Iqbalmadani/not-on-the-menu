@@ -1,5 +1,4 @@
 // Hit-stop: freezes the simulation for a few milliseconds when Pip is hit, so impacts
-// land with weight. The loop asks active() before stepping the world.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

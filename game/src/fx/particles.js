@@ -1,5 +1,4 @@
 // Particle system: feathers, dust, sparkles and per-zone ambient motes (flour, gold dust,
-// leaves, fireflies). One pool, gravity + drag, drawn as small paper shapes.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

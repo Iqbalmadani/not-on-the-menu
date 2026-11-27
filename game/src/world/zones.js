@@ -1,5 +1,4 @@
 // The four zones of the escape. Each has its own time of day, sky, ground, color grade and
-// obstacle set, so the four screenshots read as four different worlds.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

@@ -1,5 +1,4 @@
 // WebAudio synthesis helpers. No audio files: every sound is built from oscillators and
-// filtered noise. The context resumes on the first user gesture (autoplay policy).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

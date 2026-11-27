@@ -1,6 +1,4 @@
 // Pickups: corn (+10 x combo), golden feather (restores a feather, or a shield when full),
-// pumpkin pie (3 s turbo: smash through obstacles, Hank falls behind), and the fake
-// moustache (Pip wears it, Hank stops dead with a "?", meter +40).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

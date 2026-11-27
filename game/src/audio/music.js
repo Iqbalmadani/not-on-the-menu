@@ -1,10 +1,9 @@
 // Banjo-ish chiptune loop: fast-decaying triangle plucks on a major pentatonic scale.
-// Tempo follows the run speed; a drum layer joins in when Hank is close (meter < 30).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
   var PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
-  var BASE = 261.63; // C4
+  var BASE = 261.63;
   var step = 0;
   var nextAt = 0;
   var playing = false;
@@ -19,7 +18,7 @@
       if (!ctx || NOTM.G.muted) return;
       var now = ctx.currentTime;
       if (nextAt < now) nextAt = now + 0.05;
-      var interval = 0.24 - 0.1 * speedNorm; // faster as Pip runs faster
+      var interval = 0.24 - 0.1 * speedNorm;
       while (nextAt < now + 0.15) {
         var degree = PENTA[step % PENTA.length];
         var octave = Math.floor(step / PENTA.length) % 2;

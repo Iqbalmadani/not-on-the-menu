@@ -1,6 +1,4 @@
 // The run: Pip auto-runs through four zones toward the 2,000 m finish while Hank chases,
-// ovens breathe fire and knives fly. Handles physics, spawning, collisions, scoring,
-// zone transitions, the HUD and both endings. This is the heart of the game.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -122,7 +120,7 @@
       }
       for (i = run.runaways.length - 1; i >= 0; i--) {
         var ro = run.runaways[i];
-        ro.x -= dx + NOTM.RunawayOven.ROLL * dt; // it rolls faster than the world
+        ro.x -= dx + NOTM.RunawayOven.ROLL * dt;
         NOTM.RunawayOven.update(ro, dt, run);
         if (ro.x < -240) run.runaways.splice(i, 1);
       }

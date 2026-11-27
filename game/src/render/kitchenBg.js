@@ -1,8 +1,4 @@
 // Kitchen back wall (Q4): a static backdrop, pre-rendered once to an offscreen canvas
-// and blitted each frame. Detail lives ABOVE the lane (y < 460); the lane itself stays
-// calm so the oven, knife and corn pop (a scrim is drawn over y 460-600 in runScene).
-// Chalkboard menu (the title joke), night window, hanging lamps with warm light pools,
-// upper cabinets + open shelf + utensil rail, teal wainscot + olive trellis wallpaper.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

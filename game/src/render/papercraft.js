@@ -1,6 +1,4 @@
 // Papercraft drawing helpers: every shape gets the warm dark-brown outline (#3B2314,
-// never pure black) and soft cut-paper drop shadows. Shadows are rendered to offscreen
-// canvases by the caller where they would otherwise cost a shadowBlur every frame.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -99,7 +97,6 @@
       ctx.fillText(text, x, y);
       ctx.restore();
     },
-    // Dev bbox check (P4): boxes inside [24..1256]x[24..696], no two intersect.
     checkBoxes: function (b) {
       for (var i = 0; i < b.length; i++) {
         var x = b[i];

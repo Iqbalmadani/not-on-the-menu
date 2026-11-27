@@ -1,13 +1,8 @@
 // Farmer Hank (P4): barrel-chested, not a stick figure. Torso ~120x100, legs short
-// and thick (denim overalls, 2 bright buttons), head ~70 px, hat brim ~90 px. His x
-// on screen IS the HANK-O-METER. The wind-up knife is the missing read: a 110 px
-// blade cocked BEHIND the head at ear height, angled -110 deg, so it breaks the
-// silhouette against the wall/sky. Telegraph is capped at 260 px, 4 px, ending in a
-// 48 px warning triangle. No steam, no sweat (deleted for bytes).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
-  var HEAD_Y = 500, FEET_Y = 580; // knife flight heights (ground line y=600)
+  var HEAD_Y = 500, FEET_Y = 580;
   NOTM.Hank = {
     create: function () {
       return { x: 30, throwT: 8, windup: 0, windupBand: 'head', phase: 0, stopT: 0, followT: 0 };
@@ -89,13 +84,11 @@
       if (hank.stopT > 0) {
         NOTM.Paper.storyText(ctx, '?', 40, -150, 36, { fill: '#F2B33D', shadow: 'rgba(0,0,0,0)' });
       }
-      // Legs: short, thick denim (40% shorter, 36 px thick on screen = 24 local).
       ctx.save();
       ctx.strokeStyle = '#3D5A80'; ctx.lineWidth = 22; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-16, -28); ctx.lineTo(-16 + legSwing, 0); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(16, -28); ctx.lineTo(16 - legSwing, 0); ctx.stroke();
       ctx.restore();
-      // Barrel chest: leans back 12 deg on wind-up.
       ctx.save();
       ctx.translate(0, -28);
       ctx.rotate(winding ? -0.21 : (follow ? 0.1 : 0));
@@ -115,8 +108,6 @@
       ctx.restore();
       ctx.restore();
       if (winding) {
-        // Wind-up knife, explicit coords: hand behind the head at ear height
-        // (-8,-118), blade 110 px (73 local) at -110 deg, up and back, breaking
         // the silhouette against the sky — never against his body.
         ctx.save();
         ctx.strokeStyle = '#8A5A3B'; ctx.lineWidth = 6; ctx.lineCap = 'round';
@@ -137,7 +128,6 @@
         ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.strokeRect(-16, -5, 16, 10);
         ctx.restore();
       } else {
-        // Normal / follow-through arm (hand empty after the throw).
         var armA = follow ? 0.9 : -0.5 + Math.sin(hank.phase) * 0.25;
         ctx.save();
         ctx.translate(30, -88); ctx.rotate(armA);
@@ -145,7 +135,6 @@
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(20, 8); ctx.stroke();
         ctx.restore();
       }
-      // Fork arm (left).
       ctx.save();
       ctx.translate(-30, -88); ctx.rotate(0.5 - Math.sin(hank.phase) * 0.25);
       ctx.strokeStyle = '#8A5A3B'; ctx.lineWidth = 6; ctx.lineCap = 'round';
@@ -155,7 +144,6 @@
         ctx.beginPath(); ctx.moveTo(-16 + t * 4, 10); ctx.lineTo(-22 + t * 5, 24); ctx.stroke();
       }
       ctx.restore();
-      // Head ~70 px (r 23 local), moustache, red nose, brows.
       P.circle(ctx, 0, -112, 23, '#E8B48A', 3);
       P.circle(ctx, 10, -108, 6, '#D9342B', 2);
       ctx.save();
@@ -176,7 +164,6 @@
         ctx.fillStyle = '#3B2314';
         ctx.beginPath(); ctx.ellipse(0, -90, 8, 10, 0, 0, Math.PI * 2); ctx.fill();
       }
-      // Hat: brim ~90 px wide (rx 30 local).
       ctx.save();
       ctx.translate(0, -132);
       ctx.rotate(winding ? -0.18 : 0.06);

@@ -1,6 +1,4 @@
 // ESCAPE ROUTE BAR (Q8): the 2,000 m run as four zone segments with medallions above,
-// Pip's face riding along it and Hank's face behind him — the chase, at a glance.
-// Icons are drawn shapes, never emoji, so they render identically everywhere.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

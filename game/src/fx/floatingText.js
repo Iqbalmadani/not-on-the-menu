@@ -1,6 +1,4 @@
 // Floating score text ("+10", "+100", "x4!") that rises and fades above the action.
-// The CLOSE SHAVE stamp (Q5) is a big tilted stamp with a starburst behind it and a
-// scale-pop (.6 -> 1.15 -> 1), 100 px above Pip, outside the lane.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

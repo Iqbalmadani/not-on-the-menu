@@ -1,7 +1,4 @@
 // ESCAPED! end screen (Q9 layout): the stats panel lives on the LEFT so the right
-// 55% belongs to the payoff — Pip on a real log under the big moon, ringed by the wild
-// flock, fireflies glowing. The rank is a medal on the panel's top-right corner; the
-// NEW BEST ribbon hangs off the top-left, fully clear of the stat rows.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -10,7 +7,6 @@
     body: '#7A5A6B', wing: '#5E4460', face: '#B8C8D8',
     tail: ['#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B']
   };
-  // Flock staggered: y +-20, sizes 70-130 px (Pip base ~72 px, so s 1.0-1.8).
   var FLOCK = [
     { x: 600, y: 610, s: 1.0 }, { x: 690, y: 640, s: 1.5 }, { x: 930, y: 606, s: 1.2 },
     { x: 1010, y: 636, s: 1.8 }, { x: 1100, y: 614, s: 1.35 }, { x: 1190, y: 642, s: 1.1 }
@@ -174,8 +170,6 @@
       NOTM.Paper.storyText(ctx, st.rank, 0, 2, 52, { fill: '#FFF3D6' });
       ctx.restore();
       if (st.newBest) {
-        // Ribbon 170x38, -5 deg, centred at (210,270) straddling the panel's top
-        // edge: left edge ~x125 (nothing clipped), clears subtitle and stat rows.
         ctx.save();
         ctx.translate(210, 270);
         ctx.rotate(-5 * Math.PI / 180);
@@ -185,8 +179,6 @@
       }
       NOTM.Particles.draw(ctx, NOTM.G.ambientParticles);
       NOTM.Buttons.draw(ctx, S.buttons);
-      // Dev bbox assertion (P4): every text/ribbon/medal box inside the frame and
-      // clear of every other text box.
       if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('dev')) {
         var boxes = [
           { x: 70, y: 103, w: 380, h: 84, l: 'stamp' }, { x: 64, y: 212, w: 240, h: 20, l: 'subtitle' },

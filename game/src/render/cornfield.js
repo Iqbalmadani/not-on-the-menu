@@ -1,14 +1,11 @@
 // Cornfield (Q5): a seeded stalk generator (loop + RNG, never hand-coded paths) and
-// three layers — far field, mid field, foreground silhouettes — plus the sunset sky
-// (cloud bands, hills, big sun), the new scarecrow, and long shadows (light from the
-// RIGHT, shadows fall LEFT). The foreground is pre-rendered offscreen with a blur.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
   var GY = 600;
   function stalk(ctx, x, baseY, h, rng, opts) {
     opts = opts || {};
-    var lean = (rng() - 0.5) * 12; // +-6 deg
+    var lean = (rng() - 0.5) * 12;
     var topX = x + lean;
     ctx.save();
     ctx.translate(x, baseY);
@@ -62,7 +59,7 @@
     ctx.save();
     for (var x = off - 90; x < 1280 + 90; x += 90) {
       var h = 140 + rng() * 60;
-      var jx = x + (rng() - 0.5) * 36; // spacing jitter +-40%
+      var jx = x + (rng() - 0.5) * 36;
       stalk(ctx, jx, GY, h, rng, { color: '#7A5A3A' });
     }
     ctx.fillStyle = 'rgba(244,166,160,.25)';
@@ -73,7 +70,6 @@
     var rng = NOTM.RNG.create(23);
     var off = -(scrollX * 0.6 % 186);
     ctx.save();
-    // P4: density -30% (spacing 130 -> 186), and no stalk may cover the sun
     // window x 820-1040 above y=380 — the sun disc must read.
     for (var x = off - 186; x < 1280 + 186; x += 186) {
       var h = 260 + rng() * 80;
@@ -81,13 +77,10 @@
       if (jx > 820 && jx < 1040) continue;
       stalk(ctx, jx, GY, h, rng, { color: '#6B5A2A', outline: true, ear: true });
     }
-    // Haze over the mid corn so Pip's sticker outline pops against it.
     ctx.fillStyle = 'rgba(244,166,160,.75)';
     ctx.fillRect(0, GY - 220, 1280, 220);
     ctx.restore();
   }
-  // P4: only 2 giant stalks, at the far left and far right edges. Leaves arc at
-  // most 140 px into the frame. Nothing foreground in x 130-1150, so Hank's zone
   // and the stamp are never crossed.
   var fgCache = null;
   function foreground(ctx, scrollX) {
@@ -166,7 +159,6 @@
       ctx.fillStyle = 'rgba(242,179,61,' + rings[r] + ')';
       ctx.beginPath(); ctx.arc(sx, sy, 110 + (r + 1) * 36, 0, Math.PI * 2); ctx.fill();
     }
-    // Hard-edged disc (crisp rim, gradient only inside), drawn before the mid corn.
     var sg = ctx.createRadialGradient(sx, sy - 30, 10, sx, sy, 110);
     sg.addColorStop(0, '#FFD27A'); sg.addColorStop(1, '#F2B33D');
     ctx.fillStyle = sg;

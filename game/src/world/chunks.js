@@ -1,6 +1,4 @@
 // Hand-designed obstacle chunks, one per zone. Each chunk is a short pattern with a length
-// in metres; the director spaces chunks so the player always has at least 0.45 s of
-// reaction time at the current speed. No impossible combinations by construction.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

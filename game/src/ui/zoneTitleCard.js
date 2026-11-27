@@ -1,5 +1,4 @@
 // Zone title card: slides in when the run enters a new zone ("ZONE 2 · THE BARNYARD")
-// and slides out after a couple of seconds.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

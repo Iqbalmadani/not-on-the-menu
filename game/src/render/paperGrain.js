@@ -1,5 +1,4 @@
 // Paper grain: one 256x256 noise canvas, tiled over the screen at low alpha so the whole
-// game reads as printed storybook paper. Built once, never per frame.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});

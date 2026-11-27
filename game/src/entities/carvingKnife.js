@@ -1,5 +1,4 @@
 // The carving knife Hank throws. It spins with a motion streak, flies at head height
-// (slide under it) or feet height (jump over it), and sticks in the ground if it misses.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -31,7 +30,7 @@
         }
         ctx.rotate(k.rot);
       } else {
-        ctx.rotate(0.7); // stuck at an angle in the dirt
+        ctx.rotate(0.7);
       }
       var g = ctx.createLinearGradient(-20, 0, 80, 0);
       g.addColorStop(0, '#9AA0AA');

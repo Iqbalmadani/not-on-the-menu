@@ -1,18 +1,17 @@
 // Scene manager: title, howto, run, escaped, caught. Switches with a quick fade so
-// scene changes feel like turning a storybook page.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
   var SCENES = {};
   var current = null;
   var currentName = '';
-  var fade = 0; // 0 = clear, 1 = fully faded
+  var fade = 0;
   var pending = null;
   var pendingParams = null;
   NOTM.Scenes = {
     register: function (name, scene) { SCENES[name] = scene; },
     go: function (name, params) {
-      if (pending) return; // one transition at a time
+      if (pending) return;
       pending = name;
       pendingParams = params;
     },
