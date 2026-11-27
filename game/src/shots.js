@@ -41,8 +41,10 @@
         var run2 = NOTM.RunScene.run;
         run2.distance = 1300; run2.zone = 2; run2.gradeFrom = 2; run2.gradeT = 1;
         run2.combo = 2; run2.corn = 34; run2.score = 2180;
+        run2.meter = 72; // Hank close enough to read (x ~97), not cut off at the edge
+        run2.hank.x = NOTM.Hank.meterToX(72);
         run2.pip.state = 'slide'; run2.pip.slideT = 0.4;
-        run2.knives.push(NOTM.Knife.create(430, 560, 'head'));
+        run2.knives.push(NOTM.Knife.create(370, 560, 'head'));
         NOTM.FloatText.add(run2.texts, run2.pip.x + 60, run2.pip.y - 110, 'CLOSE SHAVE! +100', '#F2B33D', 26);
         run2.obstacles.push(NOTM.Obstacles.create('pumpkin', 980, run2.rng));
       } else if (shot === 'escaped') {
