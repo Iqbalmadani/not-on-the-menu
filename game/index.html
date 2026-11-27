@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NOT ON THE MENU — A Turkey's Great Escape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: #1F2A4A; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game { display: block; background: #1F2A4A; touch-action: none; }
+  #status { position: fixed; left: -9999px; top: -9999px; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="status">boot</div>
+<script src="src/core/rng.js"></script>
+<script src="src/core/storage.js"></script>
+<script src="src/core/tween.js"></script>
+<script src="src/core/input.js"></script>
+<script src="src/render/papercraft.js"></script>
+<script src="src/render/parallax.js"></script>
+<script src="src/render/lighting.js"></script>
+<script src="src/render/paperGrain.js"></script>
+<script src="src/audio/synth.js"></script>
+<script src="src/audio/sfx.js"></script>
+<script src="src/audio/music.js"></script>
+<script src="src/fx/particles.js"></script>
+<script src="src/fx/screenShake.js"></script>
+<script src="src/fx/hitStop.js"></script>
+<script src="src/fx/floatingText.js"></script>
+<script src="src/world/zones.js"></script>
+<script src="src/world/chunks.js"></script>
+<script src="src/world/spawnDirector.js"></script>
+<script src="src/entities/pip.js"></script>
+<script src="src/entities/farmerHank.js"></script>
+<script src="src/entities/carvingKnife.js"></script>
+<script src="src/entities/oven.js"></script>
+<script src="src/entities/obstacles.js"></script>
+<script src="src/entities/pickups.js"></script>
+<script src="src/ui/buttons.js"></script>
+<script src="src/ui/hankOMeter.js"></script>
+<script src="src/ui/escapeRouteBar.js"></script>
+<script src="src/ui/zoneTitleCard.js"></script>
+<script src="src/ui/hud.js"></script>
+<script src="src/scenes/titleScene.js"></script>
+<script src="src/scenes/howToPlayScene.js"></script>
+<script src="src/scenes/runScene.js"></script>
+<script src="src/scenes/escapedScene.js"></script>
+<script src="src/scenes/caughtScene.js"></script>
+<script src="src/core/sceneManager.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/core/loop.js"></script>
+</body>
+</html>
