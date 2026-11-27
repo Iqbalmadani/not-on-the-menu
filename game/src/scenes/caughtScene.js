@@ -19,8 +19,8 @@
       NOTM.CaughtScene.t = 0;
       NOTM.CaughtScene.tip = TIPS[Math.floor(Math.random() * TIPS.length)];
       NOTM.CaughtScene.buttons = NOTM.Buttons.create();
-      NOTM.Buttons.add(NOTM.CaughtScene.buttons, 420, 620, 200, 56, 'TRY AGAIN', function () { NOTM.Scenes.go('run'); }, { size: 20 });
-      NOTM.Buttons.add(NOTM.CaughtScene.buttons, 660, 620, 200, 56, 'MENU', function () { NOTM.Scenes.go('title'); }, { size: 20 });
+      NOTM.Buttons.add(NOTM.CaughtScene.buttons, 420, 620, 200, 64, 'TRY AGAIN', function () { NOTM.Scenes.go('run'); }, { size: 22 });
+      NOTM.Buttons.add(NOTM.CaughtScene.buttons, 660, 620, 200, 64, 'MENU', function () { NOTM.Scenes.go('title'); }, { size: 22 });
     },
     update: function (dt) {
       var S = NOTM.CaughtScene;

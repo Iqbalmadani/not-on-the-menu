@@ -7,7 +7,7 @@
     buttons: null,
     enter: function () {
       NOTM.HowToPlayScene.buttons = NOTM.Buttons.create();
-      NOTM.Buttons.add(NOTM.HowToPlayScene.buttons, 540, 620, 200, 52, 'BACK', function () { NOTM.Scenes.go('title'); }, { size: 20 });
+      NOTM.Buttons.add(NOTM.HowToPlayScene.buttons, 540, 620, 200, 64, 'BACK', function () { NOTM.Scenes.go('title'); }, { size: 22 });
     },
     update: function () {
       NOTM.Buttons.update(NOTM.HowToPlayScene.buttons);
@@ -28,7 +28,7 @@
       function keycap(x, y, label) {
         P.rrect(ctx, x, y, 74, 40, 8, '#FFF3D6', 2.5);
         ctx.fillStyle = '#3B2314';
-        ctx.font = '900 16px "Arial Black", sans-serif';
+        ctx.font = '900 18px "Arial Black", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(label, x + 37, y + 21);
         ctx.font = '700 19px "Trebuchet MS", system-ui, sans-serif';

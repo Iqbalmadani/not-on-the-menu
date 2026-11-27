@@ -27,6 +27,11 @@
       ctx.fillStyle = fill; NOTM.Paper.fillStroke(ctx, fill, lw);
     },
     rrect: function (ctx, x, y, w, h, r, fill, lw) {
+      NOTM.Paper.rrectPath(ctx, x, y, w, h, r);
+      ctx.fillStyle = fill; NOTM.Paper.fillStroke(ctx, fill, lw);
+    },
+    // Build the rounded-rect path without filling, so callers can clip or fill it.
+    rrectPath: function (ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -34,7 +39,6 @@
       ctx.arcTo(x, y + h, x, y, r);
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
-      ctx.fillStyle = fill; NOTM.Paper.fillStroke(ctx, fill, lw);
     },
     poly: function (ctx, pts, fill, lw) {
       ctx.beginPath();
@@ -52,20 +56,35 @@
       fn();
       ctx.restore();
     },
+    // Lighten (factor > 1) or darken (factor < 1) a #rrggbb color. Used for
+    // 2-tone gradients and tier shading so big flat shapes are never one value.
+    shade: function (hex, f) {
+      var n = parseInt(hex.slice(1), 16);
+      var r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * f)));
+      var g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * f)));
+      var b = Math.min(255, Math.max(0, Math.round((n & 255) * f)));
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    },
     // Hand-lettered text: cream fill, thick brown outline, orange drop shadow.
+    // Q7 typography: 0.06em letter spacing, uppercase, middle baseline, integer coords.
+    // opts.noStroke draws dark text on cream with no outline (buttons).
     storyText: function (ctx, text, x, y, size, opts) {
       opts = opts || {};
       ctx.save();
       ctx.font = (opts.weight || '900') + ' ' + size + 'px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
       ctx.textAlign = opts.align || 'center';
       ctx.textBaseline = opts.baseline || 'middle';
+      ctx.letterSpacing = '0.06em';
+      x = Math.round(x); y = Math.round(y);
       ctx.shadowColor = opts.shadow || 'rgba(232,119,46,.55)';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 4;
-      ctx.lineWidth = Math.max(4, size / 7);
-      ctx.strokeStyle = OUTLINE;
-      ctx.lineJoin = 'round';
-      ctx.strokeText(text, x, y);
+      if (!opts.noStroke) {
+        ctx.lineWidth = Math.max(5, size / 7);
+        ctx.strokeStyle = OUTLINE;
+        ctx.lineJoin = 'round';
+        ctx.strokeText(text, x, y);
+      }
       ctx.fillStyle = opts.fill || '#FFF3D6';
       ctx.fillText(text, x, y);
       ctx.restore();

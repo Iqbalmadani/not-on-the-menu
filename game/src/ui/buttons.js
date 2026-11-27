@@ -1,12 +1,25 @@
-// Paper menu buttons: cream fill, thick brown outline, hover grows 1.06x, press shrinks.
-// The loop hands mouse clicks to the active scene's button list.
+// Paper menu buttons (Q7): cream fill, 3 px brown outline, radius 14, white top
+// highlight, 5 px "paper thickness" shadow underneath. Dark text on cream with NO
+// stroke (the stroke is what made button text mushy). PLAY 34 px / 80 tall, secondary
+// 22-24 px / 64 tall; width auto-fits text + 72 px padding when opts.autoW is set.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
+  var meas = null;
+  function measureCtx() {
+    if (!meas) meas = document.createElement('canvas').getContext('2d');
+    return meas;
+  }
   NOTM.Buttons = {
     create: function () { return []; },
     add: function (list, x, y, w, h, label, action, opts) {
-      list.push({ x: x, y: y, w: w, h: h, label: label, action: action, hover: false, press: false, opts: opts || {} });
+      opts = opts || {};
+      if (opts.autoW) {
+        var mc = measureCtx();
+        mc.font = '900 ' + (opts.size || 24) + 'px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
+        w = Math.ceil(mc.measureText(label.toUpperCase()).width) + 72;
+      }
+      list.push({ x: x, y: y, w: w, h: h, label: label, action: action, hover: false, press: false, opts: opts });
       return list[list.length - 1];
     },
     update: function (list) {
@@ -32,8 +45,19 @@
         ctx.translate(cx, cy);
         ctx.scale(s, s);
         ctx.translate(-cx, -cy);
-        NOTM.Paper.rrect(ctx, b.x, b.y, b.w, b.h, 12, b.hover ? '#FFE9B8' : '#FFF3D6', 3);
-        NOTM.Paper.storyText(ctx, b.label, cx, cy + 1, b.opts.size || 26, { fill: '#3B2314', shadow: 'rgba(0,0,0,0)' });
+        // Paper thickness: a 5 px shadow slab under the button.
+        NOTM.Paper.rrectPath(ctx, b.x, b.y + 5, b.w, b.h, 14);
+        ctx.fillStyle = 'rgba(40,20,10,.45)';
+        ctx.fill();
+        NOTM.Paper.rrect(ctx, b.x, b.y, b.w, b.h, 14, b.hover ? '#FFE9B8' : '#FFF3D6', 3);
+        // White top highlight, clipped to the button shape.
+        ctx.save();
+        NOTM.Paper.rrectPath(ctx, b.x, b.y, b.w, b.h, 14);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,.5)';
+        ctx.fillRect(b.x, b.y, b.w, b.h * 0.38);
+        ctx.restore();
+        NOTM.Paper.storyText(ctx, b.label.toUpperCase(), cx, cy + 1, b.opts.size || 24, { fill: '#3B2314', shadow: 'rgba(0,0,0,0)', noStroke: true });
         ctx.restore();
       }
     }

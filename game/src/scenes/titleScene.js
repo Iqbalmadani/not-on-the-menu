@@ -19,9 +19,9 @@
       NOTM.TitleScene.best = NOTM.Storage.loadBest();
       NOTM.TitleScene.buttons = NOTM.Buttons.create();
       var go = NOTM.TitleScene;
-      NOTM.Buttons.add(go.buttons, 490, 470, 300, 64, 'PLAY', function () { NOTM.Scenes.go('run'); });
-      NOTM.Buttons.add(go.buttons, 490, 548, 300, 52, 'HOW TO PLAY', function () { NOTM.Scenes.go('howto'); }, { size: 20 });
-      NOTM.Buttons.add(go.buttons, 490, 612, 300, 44, NOTM.G.muted ? 'SOUND: OFF' : 'SOUND: ON', function () {
+      NOTM.Buttons.add(go.buttons, 490, 470, 300, 80, 'PLAY', function () { NOTM.Scenes.go('run'); }, { size: 34 });
+      NOTM.Buttons.add(go.buttons, 490, 566, 300, 64, 'HOW TO PLAY', function () { NOTM.Scenes.go('howto'); }, { size: 22 });
+      NOTM.Buttons.add(go.buttons, 490, 646, 300, 64, NOTM.G.muted ? 'SOUND: OFF' : 'SOUND: ON', function () {
         NOTM.G.muted = !NOTM.G.muted;
         go.buttons[2].label = NOTM.G.muted ? 'SOUND: OFF' : 'SOUND: ON';
       }, { size: 18 });
@@ -169,7 +169,7 @@
       // Buttons, best line, blinking hint.
       NOTM.Buttons.draw(ctx, S.buttons);
       ctx.fillStyle = '#FFF3D6';
-      ctx.font = '700 17px "Trebuchet MS", system-ui, sans-serif';
+      ctx.font = '700 18px "Trebuchet MS", system-ui, sans-serif';
       ctx.textAlign = 'center';
       if (S.best.score > 0) ctx.fillText('BEST: ' + S.best.distance.toLocaleString('en-US') + ' m · ' + S.best.score.toLocaleString('en-US') + ' pts', 640, 688);
       if (Math.floor(t * 2) % 2 === 0) {

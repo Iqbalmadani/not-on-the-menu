@@ -83,8 +83,10 @@
       if (pip.state === 'slide') ctx.scale(1.3, 0.55);
       else ctx.scale(2 - sq > 1.15 ? 1.15 : (2 - sq), sq); // squash & stretch
       // Fan tail: 7 feathers, brick / gold / wood with cream tips. Pip's signature silhouette.
-      var tailCols = ['#B5432F', '#F2B33D', '#8A5A3B', '#B5432F', '#F2B33D', '#8A5A3B', '#B5432F'];
-      var spread = pip.state === 'glide' ? 1.25 : 1;
+      // A tint param (wild turkeys) swaps the palette; fanFlare spreads it wide.
+      var tint = pip.tint || null;
+      var tailCols = tint && tint.tail ? tint.tail : ['#B5432F', '#F2B33D', '#8A5A3B', '#B5432F', '#F2B33D', '#8A5A3B', '#B5432F'];
+      var spread = pip.fanFlare ? 1.35 : (pip.state === 'glide' ? 1.25 : 1);
       for (var i = 0; i < 7; i++) {
         var a = (-0.9 + i * 0.3) * spread;
         var len = 44 + (i === 3 ? 8 : 0);
@@ -102,8 +104,8 @@
       ctx.bezierCurveTo(14, 6, -14, 6, -22, -6);
       ctx.bezierCurveTo(-30, -28, -26, -58, 0, -62);
       ctx.closePath();
-      ctx.fillStyle = '#8A5A3B';
-      P.fillStroke(ctx, '#8A5A3B', 3);
+      ctx.fillStyle = tint ? tint.body : '#8A5A3B';
+      P.fillStroke(ctx, tint ? tint.body : '#8A5A3B', 3);
       // Rim light: a thin warm arc on the body's sunlit edge (bible: rim light on
       // characters facing the light source). Same for the head below.
       ctx.save();
@@ -116,10 +118,10 @@
       ctx.save();
       ctx.translate(-6, -34);
       ctx.rotate(wingA);
-      P.ellipse(ctx, -16, 0, 20, 11, 0, '#6B4129', 2.5);
+      P.ellipse(ctx, -16, 0, 20, 11, 0, tint ? tint.wing : '#6B4129', 2.5);
       ctx.restore();
       // Head + face.
-      P.circle(ctx, 6, -62, 17, '#A8C8E0', 3);
+      P.circle(ctx, 6, -62, 17, tint ? tint.face : '#A8C8E0', 3);
       ctx.save();
       ctx.strokeStyle = 'rgba(255,233,176,.85)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.arc(6, -62, 15, -1.4, 0.4); ctx.stroke();
@@ -140,6 +142,13 @@
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(0, -76); ctx.lineTo(16, -74); ctx.stroke();
       ctx.restore();
+      // Big grin (escaped scene): a wide smile under the beak.
+      if (pip.grin) {
+        ctx.save();
+        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(12, -52, 10, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.restore();
+      }
       // Legs, gold, running in sine.
       var legSwing = pip.onGround ? Math.sin(pip.phase) * 10 : 4;
       ctx.save();
