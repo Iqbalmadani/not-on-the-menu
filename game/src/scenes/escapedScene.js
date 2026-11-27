@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
-  var PANEL = { x: 60, y: 270, w: 400, h: 295 };
+  var PANEL = { x: 67, y: 302, w: 391, h: 254 };
   var FLOCK_TINT = {
     body: '#7A5A6B', wing: '#5E4460', face: '#B8C8D8',
     tail: ['#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B']
@@ -154,13 +154,14 @@
         ['Score', st.score.toLocaleString('en-US')]
       ];
       for (var i = 0; i < rows.length; i++) {
-        ctx.fillText(rows[i][0], PANEL.x + 32, 325 + i * 44);
+        ctx.fillText(rows[i][0], PANEL.x + 20, 344 + i * 44);
         ctx.textAlign = 'right';
-        ctx.fillText(rows[i][1], PANEL.x + PANEL.w - 32, 325 + i * 44);
+        ctx.fillText(rows[i][1], PANEL.x + PANEL.w - 25, 344 + i * 44);
         ctx.textAlign = 'left';
       }
       ctx.save();
-      ctx.translate(500, 268);
+      ctx.translate(450, 288);
+      ctx.scale(0.798, 0.798);
       ctx.fillStyle = '#F2B33D';
       ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.stroke();
@@ -171,8 +172,9 @@
       ctx.restore();
       if (st.newBest) {
         ctx.save();
-        ctx.translate(210, 270);
-        ctx.rotate(-5 * Math.PI / 180);
+        ctx.translate(225, 297);
+        ctx.rotate(-4 * Math.PI / 180);
+        ctx.scale(0.95, 0.95);
         NOTM.Paper.rrect(ctx, -85, -19, 170, 38, 8, '#E8772E', 2.5);
         NOTM.Paper.storyText(ctx, 'NEW BEST!', 0, 1, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
         ctx.restore();
@@ -182,12 +184,12 @@
       if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('dev')) {
         var boxes = [
           { x: 70, y: 103, w: 380, h: 84, l: 'stamp' }, { x: 64, y: 212, w: 240, h: 20, l: 'subtitle' },
-          { x: 125, y: 251, w: 170, h: 38, l: 'ribbon' }, { x: 450, y: 218, w: 100, h: 100, l: 'medal' }
+          { x: 144, y: 279, w: 162, h: 36, l: 'ribbon' }, { x: 410, y: 248, w: 80, h: 80, l: 'medal' }
         ];
         ctx.font = '700 22px "Trebuchet MS", system-ui, sans-serif';
         for (var r = 0; r < 5; r++) {
-          boxes.push({ x: 92, y: 314 + r * 44, w: ctx.measureText(rows[r][0]).width, h: 22, l: 'lab' + r });
-          boxes.push({ x: 428 - ctx.measureText(rows[r][1]).width, y: 314 + r * 44, w: ctx.measureText(rows[r][1]).width, h: 22, l: 'val' + r });
+          boxes.push({ x: 87, y: 333 + r * 44, w: ctx.measureText(rows[r][0]).width, h: 22, l: 'lab' + r });
+          boxes.push({ x: 433 - ctx.measureText(rows[r][1]).width, y: 333 + r * 44, w: ctx.measureText(rows[r][1]).width, h: 22, l: 'val' + r });
         }
         boxes.push({ x: 60, y: 600, w: 240, h: 64, l: 'again' }, { x: 320, y: 600, w: 140, h: 64, l: 'menu' });
         NOTM.Paper.checkBoxes(boxes);
