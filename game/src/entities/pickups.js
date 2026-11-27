@@ -1,6 +1,6 @@
 // Pickups: corn (+10 x combo), golden feather (restores a feather, or a shield when full),
-// pumpkin pie (3 s turbo: smash through obstacles, Hank falls behind). The fake
-// moustache gag arrives in P2.
+// pumpkin pie (3 s turbo: smash through obstacles, Hank falls behind), and the fake
+// moustache (Pip wears it, Hank stops dead with a "?", meter +40).
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -38,6 +38,16 @@
         ctx.fillStyle = '#C9A86B';
         ctx.fillRect(-20, 6, 40, 8);
         P.circle(ctx, 0, -8, 6, '#FFF3D6', 2);
+      } else if (p.type === 'moustache') {
+        // Grey handlebar moustache in a sparkle halo — the gag pickup.
+        ctx.save(); ctx.globalAlpha = 0.35 + 0.2 * Math.sin(p.bob * 2);
+        P.circle(ctx, 0, 0, 26, '#F2B33D', 0);
+        ctx.restore();
+        ctx.save();
+        ctx.strokeStyle = '#8A8A8A'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(10, 8, 22, 0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-10, 8, -22, 0); ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
     }

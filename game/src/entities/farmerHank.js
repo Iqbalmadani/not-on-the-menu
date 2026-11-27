@@ -6,12 +6,17 @@
   var NOTM = window.NOTM || (window.NOTM = {});
   NOTM.Hank = {
     create: function () {
-      return { x: 30, throwT: 8, windup: 0, windupBand: 'head', phase: 0, sweatT: 0, steamT: 0 };
+      return { x: 30, throwT: 8, windup: 0, windupBand: 'head', phase: 0, sweatT: 0, steamT: 0, stopT: 0 };
     },
     meterToX: function (meter) { return 30 + (1 - meter / 100) * 240; },
     update: function (hank, run, dt) {
       var target = NOTM.Hank.meterToX(run.meter);
       hank.x += (target - hank.x) * Math.min(1, dt * 3);
+      // Fake moustache: Hank stops dead, scratches his head, throws nothing.
+      if (hank.stopT > 0) {
+        hank.stopT -= dt;
+        return;
+      }
       hank.phase += dt * (5 + run.speed * 0.5);
       hank.sweatT -= dt;
       hank.steamT -= dt;
@@ -36,6 +41,11 @@
         if (!blocked) {
           for (var j = 0; j < run.ovens.length; j++) {
             if (run.ovens[j].x > run.pip.x - 60 && run.ovens[j].x < run.pip.x + 300) { blocked = true; break; }
+          }
+        }
+        if (!blocked) {
+          for (var r = 0; r < run.runaways.length; r++) {
+            if (run.runaways[r].x > run.pip.x - 60 && run.runaways[r].x < run.pip.x + 400) { blocked = true; break; }
           }
         }
         if (!blocked) {
@@ -64,6 +74,10 @@
         NOTM.Paper.storyText(ctx, '!', 46, -138, 34, { fill: '#E84A3A', shadow: 'rgba(0,0,0,0)' });
       }
       var legSwing = Math.sin(hank.phase) * 14;
+      // Confused "?" bubble while the fake moustache has him stopped.
+      if (hank.stopT > 0) {
+        NOTM.Paper.storyText(ctx, '?', 34, -168, 36, { fill: '#F2B33D', shadow: 'rgba(0,0,0,0)' });
+      }
       // Legs, denim.
       ctx.save();
       ctx.strokeStyle = '#3D5A80'; ctx.lineWidth = 9; ctx.lineCap = 'round';

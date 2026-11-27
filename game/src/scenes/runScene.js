@@ -32,7 +32,7 @@
         combo: opts.combo || 1, comboCount: 0, shaves: 0,
         feathers: 3, shield: false, meter: 100, moustache: false,
         pip: NOTM.Pip.create(), hank: NOTM.Hank.create(),
-        obstacles: [], ovens: [], knives: [], pickups: [],
+        obstacles: [], ovens: [], runaways: [], runawayCount: 0, knives: [], pickups: [],
         particles: NOTM.Particles.create(), texts: NOTM.FloatText.create(),
         zoneCard: NOTM.ZoneCard.create(),
         gradeFrom: NOTM.Zones.zoneAt(opts.distance || 0), gradeT: 1,
@@ -130,6 +130,12 @@
         NOTM.Oven.update(ov, dt);
         if (ov.x < -240) run.ovens.splice(i, 1);
       }
+      for (i = run.runaways.length - 1; i >= 0; i--) {
+        var ro = run.runaways[i];
+        ro.x -= dx + NOTM.RunawayOven.ROLL * dt; // it rolls faster than the world
+        NOTM.RunawayOven.update(ro, dt, run);
+        if (ro.x < -240) run.runaways.splice(i, 1);
+      }
       for (i = run.pickups.length - 1; i >= 0; i--) {
         var pk = run.pickups[i];
         pk.x -= dx;
@@ -172,8 +178,16 @@
         var bb = NOTM.Oven.bodyBox(ov);
         var burst = NOTM.Oven.burstBox(ov);
         if (overlapF(pb, bb, 5) || (burst && overlapF(pb, burst, 5))) {
-          if (turbo) { S.smash(run, ov, j, true); continue; }
+          if (turbo) { S.smash(run, ov, j, 'oven'); continue; }
           if (!inv) S.hit(run, ov);
+        }
+      }
+      // Runaway ovens: jump the rolling stove, or smash it with turbo.
+      for (var r = run.runaways.length - 1; r >= 0; r--) {
+        var ro = run.runaways[r];
+        if (overlapF(pb, NOTM.RunawayOven.hitbox(ro), 5)) {
+          if (turbo) { S.smash(run, ro, r, 'runaway'); continue; }
+          if (!inv) S.hit(run, ro);
         }
       }
       // Knives: hit, or a close shave (within 20 px, no overlap).
@@ -225,10 +239,20 @@
         run.meter = Math.min(100, run.meter + 30);
         NOTM.FloatText.add(run.texts, run.pip.x, run.pip.y - 90, 'TURBO!', '#E8772E', 30);
         NOTM.SFX.pie();
+      } else if (pk.type === 'moustache') {
+        // The gag: Pip wears a fake moustache, Hank stops dead with a "?" and the
+        // HANK-O-METER jumps back — the best screenshot in the game.
+        run.moustache = true;
+        run.meter = Math.min(100, run.meter + 40);
+        run.hank.stopT = 2.5;
+        NOTM.FloatText.add(run.texts, run.pip.x, run.pip.y - 90, 'FAKE MOUSTACHE!', '#F2B33D', 26);
+        NOTM.SFX.moustache();
       }
     },
-    smash: function (run, obj, idx, isOven) {
-      if (isOven) run.ovens.splice(idx, 1); else run.obstacles.splice(idx, 1);
+    smash: function (run, obj, idx, kind) {
+      if (kind === 'oven') run.ovens.splice(idx, 1);
+      else if (kind === 'runaway') run.runaways.splice(idx, 1);
+      else run.obstacles.splice(idx, 1);
       run.score += 25;
       NOTM.Particles.burst(run.particles, obj.x, NOTM.C.GROUND_Y - 40, { n: 12, color: '#F2B33D', speed: 260 });
       NOTM.FloatText.add(run.texts, obj.x, NOTM.C.GROUND_Y - 120, '+25', '#F2B33D', 22);
@@ -297,6 +321,7 @@
       var i;
       for (i = 0; i < run.pickups.length; i++) NOTM.Pickups.draw(ctx, run.pickups[i]);
       for (i = 0; i < run.ovens.length; i++) NOTM.Oven.draw(ctx, run.ovens[i]);
+      for (i = 0; i < run.runaways.length; i++) NOTM.RunawayOven.draw(ctx, run.runaways[i]);
       for (i = 0; i < run.obstacles.length; i++) NOTM.Obstacles.draw(ctx, run.obstacles[i]);
       for (i = 0; i < run.knives.length; i++) NOTM.Knife.draw(ctx, run.knives[i]);
       NOTM.Hank.draw(ctx, run.hank, run);

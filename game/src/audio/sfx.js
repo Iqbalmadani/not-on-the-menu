@@ -27,6 +27,12 @@
     pie: function () {
       NOTM.Synth.tone({ freq: 440, freq2: 1320, dur: 0.3, type: 'triangle', vol: 0.14 });
     },
+    moustache: function () {
+      // A comic "ta-da" two-note whistle, then a gobble of triumph.
+      NOTM.Synth.tone({ freq: 660, freq2: 990, dur: 0.16, type: 'triangle', vol: 0.14 });
+      NOTM.Synth.tone({ freq: 990, freq2: 1320, dur: 0.2, type: 'triangle', vol: 0.12, delay: 0.14 });
+      NOTM.SFX.gobble(0.3);
+    },
     knife: function () {
       NOTM.Synth.noise({ dur: 0.25, freq: 2400, vol: 0.12 });
       NOTM.Synth.tone({ freq: 1800, freq2: 2400, dur: 0.08, type: 'sine', vol: 0.08 });
