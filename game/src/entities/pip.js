@@ -104,6 +104,12 @@
       ctx.closePath();
       ctx.fillStyle = '#8A5A3B';
       P.fillStroke(ctx, '#8A5A3B', 3);
+      // Rim light: a thin warm arc on the body's sunlit edge (bible: rim light on
+      // characters facing the light source). Same for the head below.
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,233,176,.85)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(2, -32, 27, -1.5, 0.5); ctx.stroke();
+      ctx.restore();
       // Wing, darker, flaps on jump/flap/glide.
       var wingA = pip.state === 'flap' ? -0.9 + Math.sin(pip.flapT * 40) * 0.5
         : pip.state === 'glide' ? -1.1 : -0.25 + Math.sin(pip.phase) * 0.08;
@@ -114,6 +120,10 @@
       ctx.restore();
       // Head + face.
       P.circle(ctx, 6, -62, 17, '#A8C8E0', 3);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,233,176,.85)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(6, -62, 15, -1.4, 0.4); ctx.stroke();
+      ctx.restore();
       // Snood + wattle, red.
       ctx.beginPath(); ctx.moveTo(14, -58); ctx.quadraticCurveTo(24, -52, 18, -44); ctx.quadraticCurveTo(12, -50, 12, -58);
       ctx.fillStyle = '#D9342B'; P.fillStroke(ctx, '#D9342B', 2);

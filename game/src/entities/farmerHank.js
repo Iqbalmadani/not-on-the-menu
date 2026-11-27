@@ -120,6 +120,9 @@
       ctx.beginPath(); ctx.ellipse(0, -132, 26, 6, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(0, -138, 14, 9, 0, Math.PI, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2.5; ctx.stroke();
+      // Rim light on the hat's sunlit edge.
+      ctx.strokeStyle = 'rgba(255,233,176,.85)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.ellipse(0, -132, 24, 5, 0, -1.2, 0.6); ctx.stroke();
       ctx.restore();
       // Sweat drops + steam from the ears when Pip pulls away.
       if (run.meter > 80 && Math.random() < 0.06) {
