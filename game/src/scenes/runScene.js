@@ -191,7 +191,7 @@
             run.shaves++;
             run.score += 100;
             run.slowT = 0.2;
-            NOTM.FloatText.add(run.texts, pip.x + 40, pip.y - 200, 'CLOSE SHAVE! +100', '#FFF3D6', 56, { stamp: true, max: 1.2 });
+            NOTM.FloatText.add(run.texts, pip.x + 40, pip.y - 220, 'CLOSE SHAVE! +100', '#FFF3D6', 64, { stamp: true, max: 1.2 });
             NOTM.SFX.closeShave();
           }
         }
@@ -509,9 +509,10 @@
       ctx.globalAlpha = 0.9;
       if (z === 0) {
         // Copper pots sweeping past fast (Q4): gradient body, rim ellipse, handle,
+        // hung below the HUD band (y >= 150) so the route bar never hides them.
         var potIdx = 0;
         NOTM.Parallax.tile(ctx, 380, sc * 1.6, function (x) {
-          var py = 120 + (potIdx++ % 3) * 40;
+          var py = 160 + (potIdx++ % 3) * 40;
           ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.moveTo(x + 2, 0); ctx.lineTo(x + 2, py - 20); ctx.stroke();
           var pg = ctx.createLinearGradient(x - 28, py, x + 28, py);

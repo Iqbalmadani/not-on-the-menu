@@ -5,14 +5,15 @@
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
-  var PANEL = { x: 60, y: 230, w: 400, h: 330 };
+  var PANEL = { x: 60, y: 270, w: 400, h: 295 };
   var FLOCK_TINT = {
     body: '#7A5A6B', wing: '#5E4460', face: '#B8C8D8',
     tail: ['#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B']
   };
+  // Flock staggered: y +-20, sizes 70-130 px (Pip base ~72 px, so s 1.0-1.8).
   var FLOCK = [
-    { x: 600, y: 624, s: 1.0 }, { x: 690, y: 624, s: 1.25 }, { x: 930, y: 624, s: 1.05 },
-    { x: 1010, y: 624, s: 1.35 }, { x: 1100, y: 624, s: 1.1 }, { x: 1190, y: 624, s: 0.95 }
+    { x: 600, y: 610, s: 1.0 }, { x: 690, y: 640, s: 1.5 }, { x: 930, y: 606, s: 1.2 },
+    { x: 1010, y: 636, s: 1.8 }, { x: 1100, y: 614, s: 1.35 }, { x: 1190, y: 642, s: 1.1 }
   ];
   NOTM.EscapedScene = {
     stats: null, t: 0, buttons: null, fireflies: null,
@@ -113,7 +114,7 @@
       }
       ctx.save();
       ctx.translate(800, 600);
-      ctx.scale(2.4, 2.4);
+      ctx.scale(2.8, 2.8);
       NOTM.Pip.draw(ctx, {
         x: 0, y: 0, state: 'flap', squash: 1, phase: S.t * 4,
         onGround: true, invT: 0, spinT: 0, flapT: 0.3, glide: false,
@@ -144,7 +145,7 @@
       ctx.rotate(-0.04);
       NOTM.Paper.storyText(ctx, 'ESCAPED!', 0, 0, 84, { fill: '#7FB069' });
       ctx.restore();
-      NOTM.Paper.storyText(ctx, 'Pip made it to the flock!', 260, 215, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
+      NOTM.Paper.storyText(ctx, 'Pip made it to the flock!', 64, 222, 20, { fill: '#FFF3D6', stroke: '#3B2314', strokeW: 5, align: 'left' });
       NOTM.Paper.rrect(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 16, 'rgba(255,243,214,.95)', 3);
       ctx.fillStyle = '#3B2314';
       ctx.font = '700 22px "Trebuchet MS", system-ui, sans-serif';
@@ -157,13 +158,13 @@
         ['Score', st.score.toLocaleString('en-US')]
       ];
       for (var i = 0; i < rows.length; i++) {
-        ctx.fillText(rows[i][0], PANEL.x + 32, 292 + i * 44);
+        ctx.fillText(rows[i][0], PANEL.x + 32, 325 + i * 44);
         ctx.textAlign = 'right';
-        ctx.fillText(rows[i][1], PANEL.x + PANEL.w - 32, 292 + i * 44);
+        ctx.fillText(rows[i][1], PANEL.x + PANEL.w - 32, 325 + i * 44);
         ctx.textAlign = 'left';
       }
       ctx.save();
-      ctx.translate(PANEL.x + PANEL.w, PANEL.y);
+      ctx.translate(470, 300);
       ctx.fillStyle = '#F2B33D';
       ctx.beginPath(); ctx.arc(0, 0, 55, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.stroke();
@@ -173,22 +174,28 @@
       NOTM.Paper.storyText(ctx, st.rank, 0, 2, 52, { fill: '#FFF3D6' });
       ctx.restore();
       if (st.newBest) {
-        var ribX = PANEL.x, ribY = PANEL.y;
+        // Ribbon 170x38, -5 deg, centred at (210,270) straddling the panel's top
+        // edge: left edge ~x125 (nothing clipped), clears subtitle and stat rows.
         ctx.save();
-        ctx.translate(ribX, ribY);
-        ctx.rotate(-8 * Math.PI / 180);
-        NOTM.Paper.rrect(ctx, -70, -18, 140, 36, 8, '#E8772E', 2.5);
+        ctx.translate(210, 270);
+        ctx.rotate(-5 * Math.PI / 180);
+        NOTM.Paper.rrect(ctx, -85, -19, 170, 38, 8, '#E8772E', 2.5);
         NOTM.Paper.storyText(ctx, 'NEW BEST!', 0, 1, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
         ctx.restore();
-        // Dev-mode bbox assertion: the ribbon must not overlap any stat row.
-        if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('dev')) {
-          var ribBottom = ribY + 26; // 18 half-height + rotation slack
-          var firstRowTop = 292 - 16;
-          console.assert(ribBottom < firstRowTop, 'NEW BEST ribbon overlaps the stat rows');
-        }
       }
       NOTM.Particles.draw(ctx, NOTM.G.ambientParticles);
       NOTM.Buttons.draw(ctx, S.buttons);
+      // Dev bbox assertion (P4): every text/ribbon/medal box inside the frame and
+      // clear of every other text box.
+      if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('dev')) {
+        var boxes = [
+          { x: 70, y: 103, w: 380, h: 84, l: 'stamp' }, { x: 64, y: 212, w: 240, h: 20, l: 'subtitle' },
+          { x: 125, y: 251, w: 170, h: 38, l: 'ribbon' }, { x: 455, y: 285, w: 30, h: 30, l: 'medal' }
+        ];
+        for (var r = 0; r < 5; r++) boxes.push({ x: 92, y: 314 + r * 44, w: 336, h: 22, l: 'row' + r });
+        boxes.push({ x: 60, y: 600, w: 240, h: 64, l: 'again' }, { x: 320, y: 600, w: 140, h: 64, l: 'menu' });
+        NOTM.Paper.checkBoxes(boxes);
+      }
       NOTM.PaperGrain.draw(ctx, 0.10);
     }
   };

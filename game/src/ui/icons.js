@@ -14,13 +14,15 @@
       ctx.fillStyle = '#7A8B3A';
       ctx.beginPath(); ctx.moveTo(-6, 2); ctx.lineTo(-13, 12); ctx.lineTo(-3, 9); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(6, 2); ctx.lineTo(13, 12); ctx.lineTo(3, 9); ctx.closePath(); ctx.fill();
-      paper().ellipse(ctx, 0, -2, 9, 13, 0, '#F2B33D', 2.5);
-      ctx.fillStyle = '#D98E1F';
+      // Kernels only, no solid gold oval behind them — the oval read as a "0"
+      // next to the counter ("0x34"). Gold dots in the cob shape, brown edge.
+      ctx.fillStyle = '#F2B33D';
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 1;
       for (var r = 0; r < 6; r++) {
         for (var c = 0; c < 4; c++) {
           ctx.beginPath();
-          ctx.arc(-5.5 + c * 3.7, -11 + r * 3.6, 1.1, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.arc(-5.5 + c * 3.7, -11 + r * 3.6, 1.6, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
         }
       }
       ctx.restore();

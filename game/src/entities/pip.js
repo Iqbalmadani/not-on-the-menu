@@ -84,7 +84,9 @@
       var tailCols = tint && tint.tail ? tint.tail : ['#B5432F', '#F2B33D', '#8A5A3B', '#B5432F', '#F2B33D', '#8A5A3B', '#B5432F'];
       var spread = pip.fanFlare ? 1.35 : (pip.state === 'glide' ? 1.25 : 1);
       for (var i = 0; i < 7; i++) {
-        var a = (-0.9 + i * 0.3) * spread;
+        // fanFlare (celebration): the 7 feathers fan UP and behind, like the title's
+        // tail fan — never drooping under him.
+        var a = pip.fanFlare ? (-1.5 + i * 0.25) : (-0.9 + i * 0.3) * spread;
         var len = 44 + (i === 3 ? 8 : 0);
         ctx.save();
         ctx.rotate(a);

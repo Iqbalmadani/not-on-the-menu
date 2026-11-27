@@ -71,16 +71,24 @@
   }
   function midField(ctx, scrollX) {
     var rng = NOTM.RNG.create(23);
-    var off = -(scrollX * 0.6 % 130);
+    var off = -(scrollX * 0.6 % 186);
     ctx.save();
-    for (var x = off - 130; x < 1280 + 130; x += 130) {
+    // P4: density -30% (spacing 130 -> 186), and no stalk may cover the sun
+    // window x 820-1040 above y=380 — the sun disc must read.
+    for (var x = off - 186; x < 1280 + 186; x += 186) {
       var h = 260 + rng() * 80;
       var jx = x + (rng() - 0.5) * 52;
+      if (jx > 820 && jx < 1040) continue;
       stalk(ctx, jx, GY, h, rng, { color: '#6B5A2A', outline: true, ear: true });
     }
+    // Haze over the mid corn so Pip's sticker outline pops against it.
+    ctx.fillStyle = 'rgba(244,166,160,.75)';
+    ctx.fillRect(0, GY - 220, 1280, 220);
     ctx.restore();
   }
-  // (y 430-620) is never occluded by more than 12% of its width.
+  // P4: only 2 giant stalks, at the far left and far right edges. Leaves arc at
+  // most 140 px into the frame. Nothing foreground in x 130-1150, so Hank's zone
+  // and the stamp are never crossed.
   var fgCache = null;
   function foreground(ctx, scrollX) {
     if (!fgCache) {
@@ -90,11 +98,8 @@
       try { fc.filter = 'blur(2px)'; } catch (e) { /* fall back to alpha .85 */ }
       var rng = NOTM.RNG.create(47);
       fc.fillStyle = 'rgba(42,22,32,.95)';
-      // never crosses the action, and nothing over the lane.
       var spots = [
-        { x: 40, h: 700, w: 12 }, { x: 150, h: 620, w: 12 },
-        { x: 1180, h: 680, w: 12 }, { x: 1260, h: 600, w: 12 },
-        { x: 700, h: 420, w: 4 }
+        { x: 40, h: 700, w: 12 }, { x: 1260, h: 600, w: 12 }
       ];
       for (var i = 0; i < spots.length; i++) {
         var s = spots[i];
@@ -110,7 +115,7 @@
         for (var l = 0; l < 6; l++) {
           var ly = -s.h * (0.3 + (l / 6) * 0.6);
           var side = l % 2 === 0 ? 1 : -1;
-          var len = (s.w > 6 ? 140 : 60) + rng() * 60;
+          var len = Math.min(140, 100 + rng() * 60);
           fc.beginPath();
           fc.moveTo(0, ly);
           fc.quadraticCurveTo(side * len * 0.5, ly - 60, side * len, ly - 100);
@@ -123,7 +128,7 @@
     }
     var off = -((scrollX * 1.5) % 1280);
     ctx.save();
-    ctx.globalAlpha = 0.95;
+    ctx.globalAlpha = 0.9;
     ctx.drawImage(fgCache, off, 0);
     ctx.drawImage(fgCache, off + 1280, 0);
     ctx.restore();
@@ -155,12 +160,13 @@
     ctx.quadraticCurveTo(320, GY - 90, 640, GY - 30);
     ctx.quadraticCurveTo(960, GY - 80, 1280, GY - 20);
     ctx.lineTo(1280, GY); ctx.closePath(); ctx.fill();
-    var sx = 1020, sy = 460;
+    var sx = 930, sy = 300;
     var rings = [0.3, 0.2, 0.1];
     for (var r = 0; r < 3; r++) {
       ctx.fillStyle = 'rgba(242,179,61,' + rings[r] + ')';
       ctx.beginPath(); ctx.arc(sx, sy, 110 + (r + 1) * 36, 0, Math.PI * 2); ctx.fill();
     }
+    // Hard-edged disc (crisp rim, gradient only inside), drawn before the mid corn.
     var sg = ctx.createRadialGradient(sx, sy - 30, 10, sx, sy, 110);
     sg.addColorStop(0, '#FFD27A'); sg.addColorStop(1, '#F2B33D');
     ctx.fillStyle = sg;

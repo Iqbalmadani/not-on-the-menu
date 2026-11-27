@@ -20,9 +20,9 @@
       NOTM.TitleScene.best = NOTM.Storage.loadBest();
       NOTM.TitleScene.buttons = NOTM.Buttons.create();
       var go = NOTM.TitleScene;
-      NOTM.Buttons.add(go.buttons, 490, 470, 300, 80, 'PLAY', function () { NOTM.Scenes.go('run'); }, { size: 34 });
-      NOTM.Buttons.add(go.buttons, 490, 566, 300, 64, 'HOW TO PLAY', function () { NOTM.Scenes.go('howto'); }, { size: 22 });
-      NOTM.Buttons.add(go.buttons, 490, 646, 300, 64, NOTM.G.muted ? 'SOUND: OFF' : 'SOUND: ON', function () {
+      NOTM.Buttons.add(go.buttons, 490, 440, 300, 80, 'PLAY', function () { NOTM.Scenes.go('run'); }, { size: 34 });
+      NOTM.Buttons.add(go.buttons, 490, 536, 300, 64, 'HOW TO PLAY', function () { NOTM.Scenes.go('howto'); }, { size: 22 });
+      NOTM.Buttons.add(go.buttons, 490, 616, 300, 64, NOTM.G.muted ? 'SOUND: OFF' : 'SOUND: ON', function () {
         NOTM.G.muted = !NOTM.G.muted;
         go.buttons[2].label = NOTM.G.muted ? 'SOUND: OFF' : 'SOUND: ON';
       }, { size: 18 });
@@ -80,13 +80,14 @@
       ctx.fillStyle = '#5E4030';
       ctx.fillRect(294, 222, 38, 12);
       ctx.strokeRect(294, 222, 38, 12);
-      var glow = ctx.createRadialGradient(135, 445, 10, 135, 445, 170);
+      // Window 150x120 (P4): the warm lit window, Hank's silhouette big inside it.
+      var glow = ctx.createRadialGradient(155, 460, 10, 155, 460, 170);
       glow.addColorStop(0, 'rgba(255,220,140,.5)'); glow.addColorStop(1, 'rgba(255,220,140,0)');
-      ctx.fillStyle = glow; ctx.fillRect(-35, 275, 340, 340);
+      ctx.fillStyle = glow; ctx.fillRect(-15, 290, 340, 340);
       ctx.fillStyle = '#FFD27A';
-      ctx.fillRect(80, 400, 110, 90);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.strokeRect(80, 400, 110, 90);
-      ctx.beginPath(); ctx.moveTo(135, 400); ctx.lineTo(135, 490); ctx.moveTo(80, 445); ctx.lineTo(190, 445); ctx.stroke();
+      ctx.fillRect(80, 400, 150, 120);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.strokeRect(80, 400, 150, 120);
+      ctx.beginPath(); ctx.moveTo(155, 400); ctx.lineTo(155, 520); ctx.moveTo(80, 460); ctx.lineTo(230, 460); ctx.stroke();
       ctx.fillStyle = '#5E2A1E';
       ctx.fillRect(300, 470, 70, 130);
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(300, 470, 70, 130);
@@ -118,16 +119,25 @@
       ctx.strokeStyle = 'rgba(59,35,20,.3)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#7A8B3A';
       for (var gx = 0; gx < 1280; gx += 90) { ctx.beginPath(); ctx.moveTo(gx, 620); ctx.lineTo(gx + 12, 600); ctx.lineTo(gx + 24, 620); ctx.fill(); }
+      // Signboard (P4): beam = board width + 12 (352), whole sign lifted 30 px so
+      // its base sits on the grass (y 690) with a contact shadow + 2 grass tufts.
       ctx.fillStyle = '#6B4129';
-      ctx.fillRect(450, 428, 380, 14);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(450, 428, 380, 14);
+      ctx.fillRect(464, 398, 352, 14);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(464, 398, 352, 14);
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(520, 442); ctx.lineTo(520, 458); ctx.moveTo(760, 442); ctx.lineTo(760, 458); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(520, 412); ctx.lineTo(520, 428); ctx.moveTo(760, 412); ctx.lineTo(760, 428); ctx.stroke();
       ctx.fillStyle = '#8A5A3B';
-      ctx.fillRect(470, 458, 340, 262);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(470, 458, 340, 262);
+      ctx.fillRect(470, 428, 340, 262);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(470, 428, 340, 262);
       ctx.strokeStyle = 'rgba(59,35,20,.3)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(470, 520); ctx.lineTo(810, 520); ctx.moveTo(470, 590); ctx.lineTo(810, 590); ctx.moveTo(470, 660); ctx.lineTo(810, 660); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(470, 490); ctx.lineTo(810, 490); ctx.moveTo(470, 560); ctx.lineTo(810, 560); ctx.moveTo(470, 630); ctx.lineTo(810, 630); ctx.stroke();
+      ctx.fillStyle = 'rgba(59,35,20,.35)';
+      ctx.beginPath(); ctx.ellipse(640, 692, 180, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7A8B3A';
+      for (var gt = 0; gt < 2; gt++) {
+        var gx2 = gt === 0 ? 500 : 780;
+        ctx.beginPath(); ctx.moveTo(gx2, 692); ctx.lineTo(gx2 + 6, 676); ctx.lineTo(gx2 + 12, 692); ctx.fill();
+      }
       ctx.fillStyle = '#F2B33D';
       ctx.beginPath(); ctx.ellipse(960, 540, 70, 40, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
@@ -193,23 +203,27 @@
         ctx.beginPath(); ctx.arc(313 + ph * 26, 218 - ph * 90, 8 + ph * 14, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
+      // Hank's silhouette in the window (P4): ~1.8x bigger — hat brim, curled
+      // moustache profile, a raised knife with a 16 px glint star. The knife joke
+      // must read at thumbnail size.
       ctx.fillStyle = '#3B2314';
-      ctx.beginPath(); ctx.arc(135, 452, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(104, 476, 62, 14);
-      ctx.fillRect(100, 428, 70, 8);
+      ctx.beginPath(); ctx.arc(150, 468, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(100, 505, 100, 15);
+      ctx.fillRect(95, 420, 110, 10);
+      ctx.beginPath(); ctx.ellipse(150, 420, 30, 14, 0, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(128, 484, 16, 8, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(172, 484, 16, 8, 0.3, 0, Math.PI * 2); ctx.fill();
       ctx.save();
-      ctx.translate(162, 462); ctx.rotate(-0.6 + Math.sin(t * 1.4) * 0.25);
-      ctx.fillRect(0, -3, 46, 6);
-      ctx.fillStyle = '#D8D8D8';
-      ctx.beginPath(); ctx.moveTo(46, -3); ctx.lineTo(70, -3); ctx.lineTo(78, 0); ctx.lineTo(70, 3); ctx.lineTo(46, 3); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#3B2314';
-      ctx.fillRect(38, -3, 10, 6);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(190, 500); ctx.lineTo(205, 450); ctx.stroke();
+      ctx.strokeStyle = '#D8D8D8'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(205, 450); ctx.lineTo(218, 406); ctx.stroke();
       ctx.restore();
       if (S.glintT % 3 < 0.25) {
         ctx.save();
         ctx.globalAlpha = 1 - (S.glintT % 3) / 0.25;
-        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(196, 430); ctx.lineTo(212, 446); ctx.moveTo(212, 430); ctx.lineTo(196, 446); ctx.stroke();
+        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(218, 397); ctx.lineTo(218, 413); ctx.moveTo(210, 405); ctx.lineTo(226, 405); ctx.stroke();
         ctx.restore();
       }
       var blink = (t % 3) < 0.15;

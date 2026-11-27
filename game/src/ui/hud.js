@@ -12,9 +12,10 @@
       ctx.beginPath(); ctx.roundRect(14, 14, 330, 110, 12); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
       NOTM.Icons.cornEar(ctx, 46, 52, 1);
-      P.storyText(ctx, 'x' + run.corn, 68, 52, 26, { fill: '#FFF3D6', align: 'left' });
+      // Counter 28 px cream + 5 px brown stroke, at icon.right + 8 px.
+      P.storyText(ctx, 'x' + run.corn, 68, 52, 28, { fill: '#FFF3D6', align: 'left' });
       // Score sits after the counter with a 20 px gap, so a big corn count never collides.
-      ctx.font = '900 26px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
+      ctx.font = '900 28px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
       var scoreX = 68 + ctx.measureText('x' + run.corn).width + 20;
       P.storyText(ctx, run.score.toLocaleString('en-US'), scoreX, 52, 40, { fill: '#3B2314', align: 'left', noStroke: true, shadow: 'rgba(0,0,0,0)' });
       if (run.combo > 1) {

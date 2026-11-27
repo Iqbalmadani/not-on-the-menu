@@ -98,6 +98,17 @@
       ctx.fillStyle = opts.fill || '#FFF3D6';
       ctx.fillText(text, x, y);
       ctx.restore();
+    },
+    // Dev bbox check (P4): boxes inside [24..1256]x[24..696], no two intersect.
+    checkBoxes: function (b) {
+      for (var i = 0; i < b.length; i++) {
+        var x = b[i];
+        console.assert(x.x >= 24 && x.y >= 24 && x.x + x.w <= 1256 && x.y + x.h <= 696, 'box out: ' + x.l);
+        for (var j = i + 1; j < b.length; j++) {
+          var c = b[j];
+          console.assert(!(x.x < c.x + c.w && x.x + x.w > c.x && x.y < c.y + c.h && x.y + x.h > c.y), 'overlap: ' + x.l + '/' + c.l);
+        }
+      }
     }
   };
 })();
