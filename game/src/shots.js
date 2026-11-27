@@ -22,7 +22,7 @@
       if (shot === 'title') {
         S.goNow('title');
         NOTM.TitleScene.t = 2.0;
-        NOTM.TitleScene.glintT = 2.9; // knife glint about to flash
+        NOTM.TitleScene.glintT = 0.1; // knife glint visible in the frame (glintT % 3 < 0.25)
         seedAmbient(G.ambientParticles, 24, '#E8772E', 500);
       } else if (shot === 'kitchen') {
         // Q3 staging, left to right: Hank x~220 mid wind-up -> Pip airborne at apex

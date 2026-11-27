@@ -1,11 +1,12 @@
-// Title screen: the farmhouse at dusk, Hank's silhouette sharpening his knife in the lit
-// kitchen window (a glint every 3 s), Pip peeking from the pumpkin pile, falling leaves,
-// and the hand-lettered logo. PLAY / HOW TO PLAY / SOUND buttons, best line, blinking hint.
+// Title screen (Q6): blue-hour sky, three columns — the farmhouse LEFT bleeding off
+// the edge, the menu (buttons on a hanging wooden signboard) CENTER, the pumpkin
+// patch + a 3x bigger Pip RIGHT bleeding off — and the warm lit window as the
+// strongest contrast in the frame. No sun (saved for the cornfield).
 //
-// The static scenery (sky, sun, house, ground, pumpkins) is pre-rendered once to an
-// offscreen canvas at enter(); only the animated bits (Hank's arm, glint, chimney smoke,
-// Pip's peek, leaves, logo) are painted every frame — shadowBlur and gradients are
-// expensive to rebuild 60 times a second.
+// The static scenery (sky, house, fence, signboard, pumpkin mound, tail fan, ground)
+// is pre-rendered once to an offscreen canvas at enter(); only the animated bits
+// (Hank's arm, glint, chimney smoke, Pip's peek + blink + sweat drop, leaves, logo)
+// are painted every frame.
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
@@ -28,65 +29,166 @@
       NOTM.TitleScene.bg = NOTM.TitleScene.buildBg();
       NOTM.Music.start();
     },
-    // Paint the static scenery once: dusk sky, low sun, farmhouse with shingled roof,
-    // chimney, door with porch light, lit kitchen window with a warm glow, stone path,
-    // ground, grass and the pumpkin pile Pip hides behind.
+    // One pumpkin: 3 rib arcs, highlight, curled stem + vine, darker underside.
+    pumpkin: function (ctx, x, y, r, color) {
+      var P = NOTM.Paper;
+      P.ellipse(ctx, x, y, r, r * 0.82, 0, color, 3);
+      // Darker underside.
+      ctx.fillStyle = 'rgba(59,35,20,.25)';
+      ctx.beginPath(); ctx.ellipse(x, y + r * 0.3, r * 0.9, r * 0.45, 0, 0, Math.PI); ctx.fill();
+      // 3 rib arcs.
+      ctx.strokeStyle = 'rgba(59,35,20,.35)'; ctx.lineWidth = 2.5;
+      for (var i = -1; i <= 1; i++) {
+        ctx.beginPath(); ctx.ellipse(x + i * r * 0.45, y, r * 0.45, r * 0.8, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      }
+      // Highlight.
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      ctx.beginPath(); ctx.ellipse(x - r * 0.4, y - r * 0.4, r * 0.25, r * 0.15, -0.5, 0, Math.PI * 2); ctx.fill();
+      // Curled stem + vine.
+      ctx.strokeStyle = '#5E6E2A'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y - r * 0.8); ctx.quadraticCurveTo(x + 6, y - r - 8, x + 14, y - r - 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 4, y - r * 0.7); ctx.quadraticCurveTo(x + 18, y - r * 0.6, x + 22, y - r * 0.4); ctx.stroke();
+    },
+    // Paint the static scenery once: blue-hour sky, farmhouse (two-tone, clapboard,
+    // shingles, door + porch lamp + steps, big lit window), white picket fence,
+    // hanging signboard, pumpkin mound + hay bale + corn stalks, Pip's tail fan,
+    // two-tone grass + dirt path.
     buildBg: function () {
       var c = document.createElement('canvas');
       c.width = 1280; c.height = 720;
       var ctx = c.getContext('2d');
       var P = NOTM.Paper;
-      // Dusk sky.
-      var sky = ctx.createLinearGradient(0, 0, 0, 720);
-      sky.addColorStop(0, '#5B3A6B'); sky.addColorStop(0.55, '#E8772E'); sky.addColorStop(1, '#F4A6A0');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, 1280, 720);
-      // Low sun.
-      ctx.fillStyle = '#F2B33D';
-      ctx.beginPath(); ctx.arc(1050, 430, 62, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
-      // Farmhouse body.
-      ctx.fillStyle = '#3D2A22';
-      ctx.beginPath(); ctx.moveTo(120, 620); ctx.lineTo(120, 340); ctx.lineTo(330, 240); ctx.lineTo(540, 340); ctx.lineTo(540, 620); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(540, 620); ctx.lineTo(540, 420); ctx.lineTo(700, 420); ctx.lineTo(700, 620); ctx.closePath(); ctx.fill();
-      // Roof shingle lines across the triangle.
-      ctx.strokeStyle = 'rgba(255,243,214,.28)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(246, 280); ctx.lineTo(414, 280); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(204, 300); ctx.lineTo(456, 300); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(162, 320); ctx.lineTo(498, 320); ctx.stroke();
-      // Chimney on the right roof slope, with a cap.
-      ctx.fillStyle = '#4A3226';
-      ctx.fillRect(432, 212, 26, 78);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(432, 212, 26, 78);
-      ctx.fillStyle = '#5E4030';
-      ctx.fillRect(426, 204, 38, 12);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(426, 204, 38, 12);
-      // Warm glow halo around the lit kitchen window, then the window itself.
-      var glow = ctx.createRadialGradient(265, 445, 10, 265, 445, 150);
-      glow.addColorStop(0, 'rgba(255,220,140,.4)'); glow.addColorStop(1, 'rgba(255,220,140,0)');
-      ctx.fillStyle = glow; ctx.fillRect(115, 295, 300, 300);
-      ctx.fillStyle = '#FFF3D6';
-      ctx.fillRect(210, 400, 110, 90);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.strokeRect(210, 400, 110, 90);
-      ctx.beginPath(); ctx.moveTo(265, 400); ctx.lineTo(265, 490); ctx.moveTo(210, 445); ctx.lineTo(320, 445); ctx.stroke();
-      // Woodpile + barrel by the house's left wall (the wing's door is behind the
-      // buttons, so the visible props live on the open left ground instead).
-      ctx.fillStyle = '#6B4129';
-      var logs = [[48, 592, 18], [76, 592, 18], [62, 574, 18], [48, 556, 18], [76, 556, 18]];
-      for (var lg = 0; lg < logs.length; lg++) {
-        ctx.beginPath(); ctx.arc(logs[lg][0], logs[lg][1], logs[lg][2], 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#D8C9A8';
-        ctx.beginPath(); ctx.arc(logs[lg][0], logs[lg][1], 9, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#6B4129';
+      // BLUE HOUR sky: navy -> violet -> peach only at the horizon. No sun.
+      var sky = ctx.createLinearGradient(0, 0, 0, 620);
+      sky.addColorStop(0, '#1F2A4A'); sky.addColorStop(0.6, '#5B3A6B'); sky.addColorStop(1, '#F4A6A0');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, 1280, 620);
+      // A few early stars in the navy.
+      ctx.fillStyle = 'rgba(255,243,214,.8)';
+      var stars = [[80, 60], [200, 40], [700, 50], [900, 80], [1150, 50], [1250, 120], [600, 90], [1000, 130]];
+      for (var st = 0; st < stars.length; st++) {
+        ctx.beginPath(); ctx.arc(stars[st][0], stars[st][1], 2, 0, Math.PI * 2); ctx.fill();
       }
-      // Ground + grass tufts.
-      ctx.fillStyle = '#4A3A2A'; ctx.fillRect(0, 620, 1280, 100);
+      // Farmhouse body, two-tone: shaded left (#6B2B25) -> lit right (#C9773A).
+      var wall = ctx.createLinearGradient(-30, 0, 470, 0);
+      wall.addColorStop(0, '#6B2B25'); wall.addColorStop(0.55, '#8A3A2A'); wall.addColorStop(1, '#C9773A');
+      ctx.fillStyle = wall;
+      ctx.beginPath(); ctx.moveTo(-30, 600); ctx.lineTo(-30, 340); ctx.lineTo(470, 340); ctx.lineTo(470, 600); ctx.closePath(); ctx.fill();
+      // Clapboard lines every 14 px at alpha .25.
+      ctx.strokeStyle = 'rgba(59,35,20,.25)'; ctx.lineWidth = 2;
+      for (var cl = 354; cl < 600; cl += 14) {
+        ctx.beginPath(); ctx.moveTo(-30, cl); ctx.lineTo(470, cl); ctx.stroke();
+      }
+      // Roof: two-tone shingle rows.
+      ctx.fillStyle = '#5E2A1E';
+      ctx.beginPath(); ctx.moveTo(-50, 340); ctx.lineTo(220, 220); ctx.lineTo(490, 340); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,243,214,.25)'; ctx.lineWidth = 3;
+      var roofRows = [[-20, 320, 460, 320], [20, 300, 420, 300], [60, 280, 380, 280], [100, 260, 340, 260], [150, 242, 290, 242]];
+      for (var rr = 0; rr < roofRows.length; rr++) {
+        ctx.beginPath(); ctx.moveTo(roofRows[rr][0], roofRows[rr][1]); ctx.lineTo(roofRows[rr][2], roofRows[rr][3]); ctx.stroke();
+      }
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-50, 340); ctx.lineTo(220, 220); ctx.lineTo(490, 340); ctx.stroke();
+      // Chimney on the right roof slope, with a cap (sits on the slope, not floating).
+      ctx.fillStyle = '#4A3226';
+      ctx.fillRect(300, 230, 26, 80);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(300, 230, 26, 80);
+      ctx.fillStyle = '#5E4030';
+      ctx.fillRect(294, 222, 38, 12);
+      ctx.strokeRect(294, 222, 38, 12);
+      // Warm glow halo around the lit kitchen window, then the window itself (110 px).
+      var glow = ctx.createRadialGradient(135, 445, 10, 135, 445, 170);
+      glow.addColorStop(0, 'rgba(255,220,140,.5)'); glow.addColorStop(1, 'rgba(255,220,140,0)');
+      ctx.fillStyle = glow; ctx.fillRect(-35, 275, 340, 340);
+      ctx.fillStyle = '#FFD27A';
+      ctx.fillRect(80, 400, 110, 90);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.strokeRect(80, 400, 110, 90);
+      ctx.beginPath(); ctx.moveTo(135, 400); ctx.lineTo(135, 490); ctx.moveTo(80, 445); ctx.lineTo(190, 445); ctx.stroke();
+      // Door + porch lamp + 3 steps (right side of the house).
+      ctx.fillStyle = '#5E2A1E';
+      ctx.fillRect(300, 470, 70, 130);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(300, 470, 70, 130);
+      ctx.fillStyle = '#F2B33D';
+      ctx.beginPath(); ctx.arc(360, 535, 4, 0, Math.PI * 2); ctx.fill();
+      // Porch lamp above the door.
+      ctx.fillStyle = '#3B2314';
+      ctx.fillRect(328, 440, 14, 10);
+      ctx.fillStyle = '#FFD27A';
+      ctx.beginPath(); ctx.moveTo(326, 450); ctx.lineTo(344, 450); ctx.lineTo(340, 462); ctx.lineTo(330, 462); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.stroke();
+      var lampGlow = ctx.createRadialGradient(335, 456, 4, 335, 456, 40);
+      lampGlow.addColorStop(0, 'rgba(255,210,122,.45)'); lampGlow.addColorStop(1, 'rgba(255,210,122,0)');
+      ctx.fillStyle = lampGlow; ctx.fillRect(295, 416, 80, 80);
+      // 3 steps.
+      ctx.fillStyle = '#8A5A3B';
+      ctx.fillRect(290, 600, 90, 12); ctx.fillRect(296, 612, 78, 12); ctx.fillRect(302, 624, 66, 12);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2;
+      ctx.strokeRect(290, 600, 90, 12); ctx.strokeRect(296, 612, 78, 12); ctx.strokeRect(302, 624, 66, 12);
+      // White picket fence in front of the house.
+      ctx.fillStyle = '#FFF3D6';
+      for (var pk = 0; pk < 470; pk += 28) {
+        ctx.beginPath(); ctx.moveTo(pk, 600); ctx.lineTo(pk + 5, 560); ctx.lineTo(pk + 10, 560); ctx.lineTo(pk + 15, 548); ctx.lineTo(pk + 20, 560); ctx.lineTo(pk + 25, 560); ctx.lineTo(pk + 25, 600); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      ctx.fillStyle = '#FFF3D6';
+      ctx.fillRect(0, 572, 470, 6);
+      // Ground: 2-tone grass + a dirt path from the door to the bottom edge.
+      ctx.fillStyle = '#7A8B3A'; ctx.fillRect(0, 600, 1280, 120);
+      ctx.fillStyle = '#5E6E2A'; ctx.fillRect(0, 660, 1280, 60);
+      ctx.fillStyle = '#C9A86B';
+      ctx.beginPath(); ctx.moveTo(300, 636); ctx.quadraticCurveTo(420, 680, 480, 720); ctx.lineTo(340, 720); ctx.quadraticCurveTo(300, 680, 260, 636); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(59,35,20,.3)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#7A8B3A';
       for (var gx = 0; gx < 1280; gx += 90) { ctx.beginPath(); ctx.moveTo(gx, 620); ctx.lineTo(gx + 12, 600); ctx.lineTo(gx + 24, 620); ctx.fill(); }
-      // Pumpkin pile Pip hides behind.
-      for (var pi = 0; pi < 4; pi++) {
-        var px = 880 + pi * 62, py = 600 - (pi % 2) * 14;
-        P.ellipse(ctx, px, py, 34, 28, 0, '#E8772E', 3);
+      // Hanging wooden signboard behind the buttons (plank + two ropes + grain).
+      // Beam at the top, ropes down to the plank.
+      ctx.fillStyle = '#6B4129';
+      ctx.fillRect(450, 428, 380, 14);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(450, 428, 380, 14);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(520, 442); ctx.lineTo(520, 458); ctx.moveTo(760, 442); ctx.lineTo(760, 458); ctx.stroke();
+      ctx.fillStyle = '#8A5A3B';
+      ctx.fillRect(470, 458, 340, 262);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(470, 458, 340, 262);
+      ctx.strokeStyle = 'rgba(59,35,20,.3)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(470, 520); ctx.lineTo(810, 520); ctx.moveTo(470, 590); ctx.lineTo(810, 590); ctx.moveTo(470, 660); ctx.lineTo(810, 660); ctx.stroke();
+      // Hay bale + 2 corn stalks behind the pumpkin mound.
+      ctx.fillStyle = '#F2B33D';
+      ctx.beginPath(); ctx.ellipse(960, 540, 70, 40, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = 'rgba(59,35,20,.4)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(900, 540); ctx.lineTo(1020, 540); ctx.moveTo(960, 505); ctx.lineTo(960, 575); ctx.stroke();
+      for (var cs = 0; cs < 2; cs++) {
+        var cx = cs === 0 ? 915 : 1265;
+        ctx.strokeStyle = '#5E6E2A'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(cx, 600); ctx.quadraticCurveTo(cx + 8, 500, cx - 4, 420); ctx.stroke();
+        ctx.fillStyle = '#7A8B3A';
+        ctx.beginPath(); ctx.ellipse(cx - 20, 470, 26, 8, -0.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 22, 500, 26, 8, 0.6, 0, Math.PI * 2); ctx.fill();
+      }
+      // Pip's 7-feather TAIL FAN sticking up behind the pumpkins (signature).
+      var tailCols = ['#B5432F', '#F2B33D', '#8A5A3B', '#B5432F', '#F2B33D', '#8A5A3B', '#B5432F'];
+      for (var tf = 0; tf < 7; tf++) {
+        var ang = (-70 + tf * 23) * Math.PI / 180;
+        ctx.save();
+        ctx.translate(1100, 520);
+        ctx.rotate(ang);
+        ctx.fillStyle = tailCols[tf];
+        ctx.beginPath(); ctx.ellipse(0, -70, 14, 62, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#FFF3D6';
+        ctx.beginPath(); ctx.ellipse(0, -118, 10, 14, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      // Pumpkin mound: 12 pumpkins in 3 sizes, 3 rows, hues vary.
+      var S = NOTM.TitleScene;
+      var hues = ['#E8772E', '#D9642A', '#F2B33D'];
+      var mound = [
+        [920, 585, 46], [1010, 590, 48], [1100, 592, 46], [1190, 590, 48], [1255, 585, 44],
+        [965, 545, 36], [1055, 548, 38], [1145, 545, 36], [1235, 545, 34],
+        [1010, 512, 28], [1100, 510, 30], [1190, 512, 28]
+      ];
+      for (var mi = 0; mi < mound.length; mi++) {
+        S.pumpkin(ctx, mound[mi][0], mound[mi][1], mound[mi][2], hues[mi % 3]);
       }
       return c;
     },
@@ -116,41 +218,80 @@
         ctx.save();
         ctx.globalAlpha = (1 - ph) * 0.45;
         ctx.fillStyle = '#D8C9A8';
-        ctx.beginPath(); ctx.arc(445 + ph * 26, 200 - ph * 90, 8 + ph * 14, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(313 + ph * 26, 218 - ph * 90, 8 + ph * 14, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
-      // Hank's silhouette sharpening his knife in the window; glint every 3 s.
+      // Hank's silhouette in the window, 2x bigger, with a visible carving knife;
+      // star-glint every 3 s.
       ctx.fillStyle = '#3B2314';
-      ctx.beginPath(); ctx.arc(265, 462, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(248, 476, 34, 14);
+      ctx.beginPath(); ctx.arc(135, 452, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(104, 476, 62, 14);
+      // Straw hat brim on the silhouette.
+      ctx.fillRect(100, 428, 70, 8);
       ctx.save();
-      ctx.translate(292, 470); ctx.rotate(-0.6 + Math.sin(t * 1.4) * 0.25);
-      ctx.fillRect(0, -2, 34, 4);
+      ctx.translate(162, 462); ctx.rotate(-0.6 + Math.sin(t * 1.4) * 0.25);
+      ctx.fillRect(0, -3, 46, 6);
+      // The carving knife: blade + handle, clearly visible.
+      ctx.fillStyle = '#D8D8D8';
+      ctx.beginPath(); ctx.moveTo(46, -3); ctx.lineTo(70, -3); ctx.lineTo(78, 0); ctx.lineTo(70, 3); ctx.lineTo(46, 3); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#3B2314';
+      ctx.fillRect(38, -3, 10, 6);
       ctx.restore();
       if (S.glintT % 3 < 0.25) {
         ctx.save();
         ctx.globalAlpha = 1 - (S.glintT % 3) / 0.25;
         ctx.strokeStyle = '#FFF'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(310, 452); ctx.lineTo(326, 468); ctx.moveTo(326, 452); ctx.lineTo(310, 468); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(196, 430); ctx.lineTo(212, 446); ctx.moveTo(212, 430); ctx.lineTo(196, 446); ctx.stroke();
         ctx.restore();
       }
-      // Pip peeking: head + eye above the pumpkins, looking left and right.
-      var look = Math.sin(t * 0.7) * 10;
+      // Pip peeking over the pumpkin mound, 3x bigger (head + shoulders ~150 px),
+      // eyes glancing LEFT toward the lit window, blink every 3 s, one sweat drop.
+      var blink = (t % 3) < 0.15;
       ctx.save();
-      ctx.translate(960 + look * 0.4, 556 + Math.sin(t * 2) * 2);
-      NOTM.Paper.circle(ctx, 0, 0, 22, '#8A5A3B', 3);
-      NOTM.Paper.circle(ctx, 8, -8, 13, '#A8C8E0', 2.5);
-      ctx.fillStyle = '#3B2314';
-      ctx.beginPath(); ctx.arc(11 + look * 0.3, -10, 3, 0, Math.PI * 2); ctx.fill();
-      NOTM.Paper.poly(ctx, [[18, -8], [30, -4], [18, 0]], '#F2B33D', 2);
+      ctx.translate(1100, 500 + Math.sin(t * 2) * 2);
+      // Shoulders/body behind the mound.
+      NOTM.Paper.ellipse(ctx, 0, 60, 70, 46, 0, '#8A5A3B', 3);
+      NOTM.Paper.ellipse(ctx, -30, 52, 30, 24, -0.4, '#6B4129', 2.5);
+      // Head.
+      NOTM.Paper.circle(ctx, 0, 0, 52, '#8A5A3B', 3);
+      // Face.
+      NOTM.Paper.circle(ctx, -8, -14, 30, '#A8C8E0', 2.5);
+      // Eyes glancing LEFT (pupils on the left side).
+      if (blink) {
+        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-26, -22); ctx.lineTo(-14, -22); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(4, -22); ctx.lineTo(16, -22); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath(); ctx.arc(-20, -22, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(10, -22, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3B2314';
+        ctx.beginPath(); ctx.arc(-24, -22, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(6, -22, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath(); ctx.arc(-26, -25, 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(4, -25, 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+      // Determined brows.
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-28, -34); ctx.lineTo(-12, -30); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(2, -30); ctx.lineTo(18, -34); ctx.stroke();
+      // Beak + snood.
+      NOTM.Paper.poly(ctx, [[14, -14], [38, -6], [14, 2]], '#F2B33D', 2);
+      ctx.fillStyle = '#D9342B';
+      ctx.beginPath(); ctx.ellipse(-2, -2, 5, 10, 0, 0, Math.PI * 2); ctx.fill();
+      // One sweat drop at the temple.
+      ctx.fillStyle = '#A8C8E0';
+      ctx.beginPath(); ctx.moveTo(44, -38); ctx.quadraticCurveTo(50, -28, 44, -24); ctx.quadraticCurveTo(38, -28, 44, -38); ctx.fill();
       ctx.restore();
       // Falling leaves.
       NOTM.Particles.draw(ctx, NOTM.G.ambientParticles);
-      // Logo: hand-lettered, each letter tilted and bobbing gently.
+      // Logo: hand-lettered, each letter tilted and bobbing gently. ~62% of the
+      // frame width, top center.
       ctx.save();
-      ctx.translate(640, 170);
+      ctx.translate(640, 150);
       var totalW = 0;
-      var sizes = 64;
+      var sizes = 84;
       ctx.font = '900 ' + sizes + 'px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
       for (var li = 0; li < LOGO.length; li++) totalW += ctx.measureText(LOGO[li]).width + 2;
       var lx = -totalW / 2;
@@ -165,17 +306,14 @@
         lx += cw;
       }
       ctx.restore();
-      NOTM.Paper.storyText(ctx, "A Turkey's Great Escape", 640, 232, 26, { fill: '#F2B33D', shadow: 'rgba(59,35,20,.6)' });
-      // Buttons, best line, blinking hint.
+      NOTM.Paper.storyText(ctx, "A Turkey's Great Escape", 640, 222, 26, { fill: '#F2B33D', shadow: 'rgba(59,35,20,.6)' });
+      // Buttons on the signboard, best line (moved up, clear of the buttons).
       NOTM.Buttons.draw(ctx, S.buttons);
-      ctx.fillStyle = '#FFF3D6';
-      ctx.font = '700 18px "Trebuchet MS", system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      if (S.best.score > 0) ctx.fillText('BEST: ' + S.best.distance.toLocaleString('en-US') + ' m · ' + S.best.score.toLocaleString('en-US') + ' pts', 640, 688);
-      if (Math.floor(t * 2) % 2 === 0) {
-        ctx.globalAlpha = 0.85;
-        NOTM.Paper.storyText(ctx, 'Press SPACE or click PLAY', 640, 440, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
-        ctx.globalAlpha = 1;
+      if (S.best.score > 0) {
+        ctx.fillStyle = '#FFF3D6';
+        ctx.font = '700 18px "Trebuchet MS", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BEST: ' + S.best.distance.toLocaleString('en-US') + ' m · ' + S.best.score.toLocaleString('en-US') + ' pts', 640, 300);
       }
       NOTM.PaperGrain.draw(ctx, 0.10);
     }
