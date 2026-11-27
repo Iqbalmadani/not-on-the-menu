@@ -8,7 +8,6 @@
     draw: function (ctx, run) {
       var P = NOTM.Paper;
       ctx.save();
-      // Top-left: corn icon + counter + score, combo badge under the score.
       ctx.fillStyle = 'rgba(255,243,214,.88)';
       ctx.beginPath(); ctx.roundRect(14, 14, 330, 110, 12); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
@@ -18,14 +17,12 @@
       ctx.font = '900 26px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
       var scoreX = 68 + ctx.measureText('x' + run.corn).width + 20;
       P.storyText(ctx, run.score.toLocaleString('en-US'), scoreX, 52, 40, { fill: '#3B2314', align: 'left', noStroke: true, shadow: 'rgba(0,0,0,0)' });
-      // Combo badge, 1.3x, under the score, with a ring filling toward the next 5-corn step.
       if (run.combo > 1) {
         var bx = 230, by = 98;
         var pulse = 1 + 0.08 * Math.sin(run.time * 10);
         ctx.save();
         ctx.translate(bx, by);
         ctx.scale(pulse, pulse);
-        // Progress ring: (corn % 5) / 5 toward the next combo step.
         ctx.strokeStyle = 'rgba(59,35,20,.25)';
         ctx.lineWidth = 5;
         ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
@@ -35,10 +32,8 @@
         P.storyText(ctx, 'x' + run.combo, 0, 1, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
         ctx.restore();
       }
-      // Route bar + Hank meter (centre top).
       NOTM.EscapeRouteBar.draw(ctx, run);
       NOTM.HankOMeter.draw(ctx, run);
-      // Top-right: feather lives + pause button.
       ctx.fillStyle = 'rgba(255,243,214,.88)';
       ctx.beginPath(); ctx.roundRect(1090, 14, 176, 62, 12); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
@@ -53,7 +48,6 @@
         ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.stroke();
         ctx.restore();
       }
-      // Shield icon when a golden feather is banked.
       if (run.shield) {
         ctx.save();
         ctx.translate(1218, 45);
@@ -63,7 +57,6 @@
         ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.stroke();
         ctx.restore();
       }
-      // Pause button.
       ctx.fillStyle = 'rgba(255,243,214,.88)';
       ctx.beginPath(); ctx.roundRect(1224, 14, 42, 62, 12); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
@@ -71,11 +64,9 @@
       ctx.fillRect(1238, 32, 6, 26);
       ctx.fillRect(1250, 32, 6, 26);
       ctx.restore();
-      // Zone title card + floating texts on top of everything.
       NOTM.ZoneCard.draw(ctx, run.zoneCard);
       NOTM.FloatText.draw(ctx, run.texts);
     },
-    // Pause button hit area, in logical coords.
     pauseRect: { x: 1224, y: 14, w: 42, h: 62 }
   };
 })();

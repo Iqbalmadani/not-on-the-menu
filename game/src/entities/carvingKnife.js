@@ -21,7 +21,6 @@
       ctx.save();
       ctx.translate(k.x, k.y);
       if (k.state === 'fly') {
-        // Motion streak: translucent blades trailing behind.
         for (var i = 1; i <= 3; i++) {
           ctx.save();
           ctx.globalAlpha = 0.25 - i * 0.06;
@@ -34,7 +33,6 @@
       } else {
         ctx.rotate(0.7); // stuck at an angle in the dirt
       }
-      // Silver blade, 100 px long, with a sweeping white glint; wooden handle.
       var g = ctx.createLinearGradient(-20, 0, 80, 0);
       g.addColorStop(0, '#9AA0AA');
       g.addColorStop(0.6, '#E8ECF2');
@@ -45,7 +43,6 @@
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
-      // White glint sweep along the blade's edge.
       ctx.save();
       ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-12, -3); ctx.lineTo(68, -2); ctx.stroke();

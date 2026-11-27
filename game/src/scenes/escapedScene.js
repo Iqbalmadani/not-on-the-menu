@@ -10,7 +10,6 @@
     body: '#7A5A6B', wing: '#5E4460', face: '#B8C8D8',
     tail: ['#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B', '#B5432F', '#7A5A6B', '#8A5A6B']
   };
-  // Wild flock around the log: x, ground y, draw scale (70-130 px tall).
   var FLOCK = [
     { x: 600, y: 624, s: 1.0 }, { x: 690, y: 624, s: 1.25 }, { x: 930, y: 624, s: 1.05 },
     { x: 1010, y: 624, s: 1.35 }, { x: 1100, y: 624, s: 1.1 }, { x: 1190, y: 624, s: 0.95 }
@@ -24,7 +23,6 @@
       S.buttons = NOTM.Buttons.create();
       NOTM.Buttons.add(S.buttons, 60, 600, 240, 64, 'RUN AGAIN', function () { NOTM.Scenes.go('run'); }, { size: 22 });
       NOTM.Buttons.add(S.buttons, 320, 600, 140, 64, 'MENU', function () { NOTM.Scenes.go('title'); }, { size: 22 });
-      // 14 fireflies, seeded so the staged screenshot is deterministic.
       var rng = NOTM.RNG.create(7);
       S.fireflies = [];
       for (var i = 0; i < 14; i++) {
@@ -43,8 +41,6 @@
       NOTM.Particles.ambient(NOTM.G.ambientParticles, 3, dt, Math.random);
       NOTM.Particles.update(NOTM.G.ambientParticles, dt);
     },
-    // 3-tier pine: trunk + three stacked triangles, each tier a shade lighter so
-    // the tiers read as separate layers instead of one flat triangle.
     pine: function (ctx, x, baseY, size, color) {
       ctx.fillStyle = color;
       ctx.fillRect(x - size * 0.04, baseY - size * 0.18, size * 0.08, size * 0.18);
@@ -63,7 +59,6 @@
     draw: function (ctx) {
       var S = NOTM.EscapedScene;
       var st = S.stats || { distance: 2000, corn: 0, shaves: 0, time: 120, score: 0, rank: 'C', newBest: false };
-      // Night forest sky + big moon (r 120) with halo + 4 craters.
       var sky = ctx.createLinearGradient(0, 0, 0, 720);
       sky.addColorStop(0, '#1F2A4A'); sky.addColorStop(1, '#5B3A6B');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, 1280, 720);
@@ -78,13 +73,11 @@
       for (var ci = 0; ci < craters.length; ci++) {
         ctx.beginPath(); ctx.arc(craters[ci][0], craters[ci][1], craters[ci][2], 0, Math.PI * 2); ctx.fill();
       }
-      // Pines: far layer (small, hazy) + pale blue fog + near layer (tall, dark).
       for (var fx = 40; fx < 1280; fx += 170) S.pine(ctx, fx, 624, 190, '#3A3260');
       var fog = ctx.createLinearGradient(0, 300, 0, 624);
       fog.addColorStop(0, 'rgba(168,200,224,0)'); fog.addColorStop(1, 'rgba(168,200,224,.28)');
       ctx.fillStyle = fog; ctx.fillRect(0, 300, 1280, 324);
       for (var nx = -20; nx < 1300; nx += 260) S.pine(ctx, nx, 624, 300, '#241E3A');
-      // Ground: moss/grass gradient + tufts (not a flat brown band).
       var gnd = ctx.createLinearGradient(0, 624, 0, 720);
       gnd.addColorStop(0, '#5E7A2A'); gnd.addColorStop(1, '#3A4A1A');
       ctx.fillStyle = gnd; ctx.fillRect(0, 624, 1280, 96);
@@ -92,7 +85,6 @@
       for (var gx = 0; gx < 1280; gx += 70) {
         ctx.beginPath(); ctx.moveTo(gx, 624); ctx.lineTo(gx + 8, 606); ctx.lineTo(gx + 16, 624); ctx.fill();
       }
-      // The log Pip stands on: real log with rings on the cut end + moss.
       ctx.save();
       ctx.translate(800, 600);
       ctx.fillStyle = '#8A5A3B';
@@ -107,7 +99,6 @@
       ctx.beginPath(); ctx.ellipse(-100, 2, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(40, 1, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
-      // Wild flock around the log (Pip's own routine, plum tint, tail fans flared).
       for (var f = 0; f < FLOCK.length; f++) {
         var fl = FLOCK[f];
         ctx.save();
@@ -120,7 +111,6 @@
         }, { moustache: false });
         ctx.restore();
       }
-      // Pip on the log, 170 px tall, tail fan flared, wing up, big grin.
       ctx.save();
       ctx.translate(800, 600);
       ctx.scale(2.4, 2.4);
@@ -130,7 +120,6 @@
         fanFlare: true, grin: true
       }, { moustache: false });
       ctx.restore();
-      // 14 fireflies with real glow.
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (var fi = 0; fi < S.fireflies.length; fi++) {
@@ -147,7 +136,6 @@
         ctx.beginPath(); ctx.arc(fx2, fy, ff.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
-      // ESCAPED! stamp above the panel, with scale-bounce.
       var stampT = NOTM.Tween.clamp(S.t / 0.5, 0, 1);
       var stampS = NOTM.Tween.easeOutBack(stampT);
       ctx.save();
@@ -157,7 +145,6 @@
       NOTM.Paper.storyText(ctx, 'ESCAPED!', 0, 0, 84, { fill: '#7FB069' });
       ctx.restore();
       NOTM.Paper.storyText(ctx, 'Pip made it to the flock!', 260, 215, 20, { fill: '#FFF3D6', shadow: 'rgba(0,0,0,0)' });
-      // Stats panel, LEFT.
       NOTM.Paper.rrect(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 16, 'rgba(255,243,214,.95)', 3);
       ctx.fillStyle = '#3B2314';
       ctx.font = '700 22px "Trebuchet MS", system-ui, sans-serif';
@@ -175,7 +162,6 @@
         ctx.fillText(rows[i][1], PANEL.x + PANEL.w - 32, 292 + i * 44);
         ctx.textAlign = 'left';
       }
-      // RANK medal: a 110 px round medal overlapping the panel's top-right corner.
       ctx.save();
       ctx.translate(PANEL.x + PANEL.w, PANEL.y);
       ctx.fillStyle = '#F2B33D';
@@ -186,7 +172,6 @@
       ctx.strokeStyle = '#FFF3D6'; ctx.lineWidth = 2; ctx.stroke();
       NOTM.Paper.storyText(ctx, st.rank, 0, 2, 52, { fill: '#FFF3D6' });
       ctx.restore();
-      // NEW BEST ribbon off the panel's top-LEFT corner, rotated -8 deg, clear of the rows.
       if (st.newBest) {
         var ribX = PANEL.x, ribY = PANEL.y;
         ctx.save();

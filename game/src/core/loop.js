@@ -20,7 +20,6 @@
   NOTM.G = G;
   window.NOTM = NOTM; // debug + playtest handle
 
-  // Register scenes.
   NOTM.Scenes.register('title', NOTM.TitleScene);
   NOTM.Scenes.register('howto', NOTM.HowToPlayScene);
   NOTM.Scenes.register('run', NOTM.RunScene);
@@ -30,7 +29,6 @@
   NOTM.Input.init(cv);
   NOTM.Synth.ensure();
 
-  // Fit the 1280x720 canvas into the window, keeping the aspect ratio.
   function fit() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = 1280 * dpr;
@@ -43,14 +41,12 @@
   window.addEventListener('resize', fit);
   fit();
 
-  // Auto-pause when the tab loses focus.
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && NOTM.Scenes.currentName() === 'run' && NOTM.RunScene.run) {
       NOTM.RunScene.run.paused = true;
     }
   });
 
-  // Screenshot staging (?shot=title|kitchen|cornfield|escaped&seed=N).
   var shot = params.get('shot');
   if (shot) {
     NOTM.Shots.stage(shot, seed);
@@ -71,7 +67,6 @@
     requestAnimationFrame(frame);
     var dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    // F2 freezes the frame (dev key for screenshot composition).
     if (NOTM.Input.wasPressed('F2')) G.frozen = !G.frozen;
     if (G.frozen) {
       render();

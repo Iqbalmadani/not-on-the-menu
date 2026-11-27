@@ -28,7 +28,6 @@
       ctx.save();
       ctx.translate(ro.x, GY);
       ctx.rotate(0.06); // leaning forward, gathering speed
-      // Speed lines behind it.
       ctx.save();
       ctx.strokeStyle = 'rgba(255,243,214,.45)'; ctx.lineWidth = 3;
       for (var sl = 0; sl < 3; sl++) {
@@ -36,21 +35,17 @@
         ctx.beginPath(); ctx.moveTo(60, sy); ctx.lineTo(110 + sl * 14, sy); ctx.stroke();
       }
       ctx.restore();
-      // Body: the same retro stove as the kitchen ovens, bigger and rattling.
       var shakeX = (Math.random() - 0.5) * 3;
       ctx.translate(shakeX, 0);
       P.rrect(ctx, -55, -130, 110, 130, 10, '#2E2A2A', 3);
       ctx.fillStyle = '#C8CCD4';
       ctx.fillRect(-55, -130, 110, 7);
-      // Glowing orange window, flickering as it rattles.
       ctx.fillStyle = Math.random() < 0.5 ? '#F2B33D' : '#E8772E';
       ctx.beginPath(); ctx.arc(0, -78, 20, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
-      // Chrome knobs.
       ctx.fillStyle = '#C8CCD4';
       ctx.beginPath(); ctx.arc(-32, -108, 5, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(32, -108, 5, 0, Math.PI * 2); ctx.fill();
-      // Wheels: two spoked wheels spinning as it rolls.
       for (var w = -1; w <= 1; w += 2) {
         ctx.save();
         ctx.translate(w * 32, -6);

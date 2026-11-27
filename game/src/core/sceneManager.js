@@ -16,7 +16,6 @@
       pending = name;
       pendingParams = params;
     },
-    // Switch immediately, no fade (screenshot staging).
     goNow: function (name, params) {
       pending = null;
       fade = 0;
@@ -29,7 +28,6 @@
     update: function (dt) {
       if (pending) {
         if (!current) {
-          // First scene at boot: switch at once, no fade from nothing.
           var name0 = pending;
           pending = null;
           current = SCENES[name0];

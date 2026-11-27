@@ -44,9 +44,7 @@
       });
       canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     },
-    // Edge-triggered: true only on the frame the key/button went down.
     wasPressed: function (code) { return !!justPressed[code]; },
-    // Consume an edge press so a multi-step frame cannot fire it twice.
     consume: function (code) { justPressed[code] = false; },
     isHeld: function (code) { return !!held[code]; },
     jumpHeld: function () {
@@ -57,7 +55,6 @@
     },
     jumpBuffered: function () { return jumpBuf > 0; },
     consumeJumpBuffer: function () { jumpBuf = 0; },
-    // Called by the loop at the end of every frame.
     endFrame: function (dt) {
       for (var k in justPressed) justPressed[k] = false;
       mouse.clicked = null;

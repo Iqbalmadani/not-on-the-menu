@@ -13,7 +13,6 @@
       return ctx;
     },
     context: function () { return ctx; },
-    // A pitched blip: freq slides to freq2 over dur seconds.
     tone: function (opts) {
       if (!ctx || NOTM.G.muted) return;
       var o = ctx.createOscillator();
@@ -28,7 +27,6 @@
       o.connect(g); g.connect(ctx.destination);
       o.start(t); o.stop(t + (opts.dur || 0.15) + 0.05);
     },
-    // Filtered noise burst (whoosh / thud / swoosh).
     noise: function (opts) {
       if (!ctx || NOTM.G.muted) return;
       var dur = opts.dur || 0.2;

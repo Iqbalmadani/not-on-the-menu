@@ -11,7 +11,6 @@
     bg = document.createElement('canvas');
     bg.width = 1280; bg.height = 720;
     var c = bg.getContext('2d');
-    // Upper wall: warm cream base + olive leaf/trellis motif tiled at alpha .35.
     c.fillStyle = '#C9A86B';
     c.fillRect(0, 0, 1280, 380);
     var tile = document.createElement('canvas');
@@ -29,7 +28,6 @@
     c.fillStyle = pat;
     c.fillRect(0, 0, 1280, 380);
     c.restore();
-    // Wainscot: teal with vertical grooves + cream chair rail.
     c.fillStyle = '#3E8E8A';
     c.fillRect(0, 390, 1280, 210);
     c.strokeStyle = 'rgba(59,35,20,.3)'; c.lineWidth = 2;
@@ -40,14 +38,11 @@
     c.fillRect(0, 380, 1280, 12);
     c.strokeStyle = '#3B2314'; c.lineWidth = 2;
     c.strokeRect(0, 380, 1280, 12);
-    // NIGHT WINDOW (x 90-300, y 120-330): night gradient, moon + stars, wood cross
-    // mullion, brick-red curtains, potted plant on the sill.
     var wg = c.createLinearGradient(0, 120, 0, 330);
     wg.addColorStop(0, '#1F2A4A'); wg.addColorStop(1, '#3B3A6B');
     c.fillStyle = wg;
     c.fillRect(90, 120, 210, 210);
     c.strokeStyle = '#3B2314'; c.lineWidth = 4; c.strokeRect(90, 120, 210, 210);
-    // Stars (~12) + moon with halo.
     c.fillStyle = '#FFF3D6';
     var stars = [[110, 140], [150, 160], [200, 135], [250, 170], [280, 145], [130, 200], [180, 190], [230, 210], [270, 230], [110, 260], [160, 280], [250, 290]];
     for (var si = 0; si < stars.length; si++) {
@@ -59,13 +54,11 @@
     c.beginPath(); c.arc(240, 170, 50, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#FFF3D6';
     c.beginPath(); c.arc(240, 170, 18, 0, Math.PI * 2); c.fill();
-    // Wood cross mullion.
     c.fillStyle = '#8A5A3B';
     c.fillRect(192, 120, 8, 210);
     c.fillRect(90, 222, 210, 8);
     c.strokeStyle = '#3B2314'; c.lineWidth = 2;
     c.strokeRect(192, 120, 8, 210); c.strokeRect(90, 222, 210, 8);
-    // Brick-red curtains with 4 fold lines.
     c.fillStyle = '#B5432F';
     c.beginPath(); c.moveTo(90, 120); c.lineTo(130, 120); c.lineTo(120, 330); c.lineTo(90, 330); c.closePath(); c.fill();
     c.beginPath(); c.moveTo(300, 120); c.lineTo(260, 120); c.lineTo(270, 330); c.lineTo(300, 330); c.closePath(); c.fill();
@@ -74,7 +67,6 @@
       c.beginPath(); c.moveTo(100 + fi * 8, 120); c.lineTo(96 + fi * 8, 330); c.stroke();
       c.beginPath(); c.moveTo(290 - fi * 8, 120); c.lineTo(294 - fi * 8, 330); c.stroke();
     }
-    // Potted plant on the sill.
     c.fillStyle = '#B5432F';
     c.fillRect(160, 310, 40, 24);
     c.strokeStyle = '#3B2314'; c.lineWidth = 2; c.strokeRect(160, 310, 40, 24);
@@ -82,8 +74,6 @@
     for (var li = -1; li <= 1; li++) {
       c.beginPath(); c.moveTo(180, 310); c.quadraticCurveTo(180 + li * 14, 285, 180 + li * 20, 272); c.stroke();
     }
-    // CHALKBOARD MENU (x 520-780, y 130-290): wood frame, dark green board, chalk
-    // text + a chalk turkey. This sells the title joke.
     c.fillStyle = '#8A5A3B';
     c.fillRect(512, 122, 276, 176);
     c.strokeStyle = '#3B2314'; c.lineWidth = 3; c.strokeRect(512, 122, 276, 176);
@@ -95,7 +85,6 @@
     c.fillText("TONIGHT'S MENU", 650, 160);
     c.font = '900 26px "Arial Black", "Trebuchet MS", system-ui, sans-serif';
     c.fillText('ROAST TURKEY', 650, 195);
-    // Chalk turkey: body + head + tail fan + legs.
     c.strokeStyle = '#FFF3D6'; c.lineWidth = 2.5; c.lineCap = 'round';
     c.beginPath(); c.ellipse(650, 250, 26, 18, 0, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.arc(672, 232, 10, 0, Math.PI * 2); c.stroke();
@@ -103,7 +92,6 @@
       c.beginPath(); c.moveTo(628, 240); c.quadraticCurveTo(610 + ti * 6, 220, 606 + ti * 8, 210); c.stroke();
     }
     c.beginPath(); c.moveTo(640, 266); c.lineTo(640, 276); c.moveTo(660, 266); c.lineTo(660, 276); c.stroke();
-    // UPPER CABINETS (x 820-1200, y 100-260): wood with inset panels + brass knobs.
     c.fillStyle = '#8A5A3B';
     c.fillRect(820, 100, 380, 160);
     c.strokeStyle = '#3B2314'; c.lineWidth = 3; c.strokeRect(820, 100, 380, 160);
@@ -114,7 +102,6 @@
       c.fillStyle = '#F2B33D';
       c.beginPath(); c.arc(cx0 + 88, 180, 5, 0, Math.PI * 2); c.fill();
     }
-    // OPEN SHELF (y 300-340) with 6 jars/plates in teal/cream/brick.
     c.fillStyle = '#8A5A3B';
     c.fillRect(820, 300, 380, 10);
     c.strokeStyle = '#3B2314'; c.lineWidth = 2; c.strokeRect(820, 300, 380, 10);
@@ -125,7 +112,6 @@
       c.beginPath(); c.roundRect(jx, 262, 36, 38, 6); c.fill();
       c.strokeStyle = '#3B2314'; c.lineWidth = 2; c.stroke();
     }
-    // Utensil rail (y 360-420): ladle, whisk, spatula.
     c.fillStyle = '#3B2314';
     c.fillRect(820, 372, 380, 6);
     c.strokeStyle = '#8A5A3B'; c.lineWidth = 3; c.lineCap = 'round';
@@ -137,8 +123,6 @@
     }
     c.beginPath(); c.moveTo(1020, 378); c.lineTo(1020, 410); c.stroke();
     c.beginPath(); c.roundRect(1010, 410, 20, 26, 4); c.stroke();
-    // HANGING LAMPS (x 250/640/1030): cord + cream trapezoid shade, with an
-    // additive warm light pool on the wall and floor.
     var lamps = [250, 640, 1030];
     for (var l = 0; l < lamps.length; l++) {
       var lx = lamps[l];
@@ -152,7 +136,6 @@
       c.fillStyle = '#F2B33D';
       c.beginPath(); c.ellipse(lx, 128, 22, 6, 0, 0, Math.PI * 2); c.fill();
     }
-    // Light pools (additive, 'lighter').
     c.save();
     c.globalCompositeOperation = 'lighter';
     for (var p = 0; p < lamps.length; p++) {

@@ -44,7 +44,6 @@
         ctx.fillRect(-20, 6, 40, 8);
         P.circle(ctx, 0, -8, 6, '#FFF3D6', 2);
       } else if (p.type === 'moustache') {
-        // Grey handlebar moustache in a sparkle halo — the gag pickup.
         ctx.save(); ctx.globalAlpha = 0.35 + 0.2 * Math.sin(p.bob * 2);
         P.circle(ctx, 0, 0, 26, '#F2B33D', 0);
         ctx.restore();

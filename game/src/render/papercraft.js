@@ -11,13 +11,10 @@
     OUTLINE: OUTLINE,
     SHADOW: SHADOW,
     // Sticker outline (Q3): wrap a character draw in Paper.sticker and every shape
-    // gets a 5 px cream under-stroke (alpha .9) beneath its 3 px brown outline, so
-    // Pip and Hank pop on dark backgrounds.
     sticker: function (fn) {
       stickerOn = true;
       try { fn(); } finally { stickerOn = false; }
     },
-    // Fill + outline a path the caller has built. lineWidth defaults to 3.
     fillStroke: function (ctx, fill, lw) {
       ctx.fill();
       if (stickerOn) {
@@ -48,7 +45,6 @@
       NOTM.Paper.rrectPath(ctx, x, y, w, h, r);
       ctx.fillStyle = fill; NOTM.Paper.fillStroke(ctx, fill, lw);
     },
-    // Build the rounded-rect path without filling, so callers can clip or fill it.
     rrectPath: function (ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -65,7 +61,6 @@
       ctx.closePath();
       ctx.fillStyle = fill; NOTM.Paper.fillStroke(ctx, fill, lw);
     },
-    // Soft cut-paper shadow for one draw call (use sparingly; pre-render for static art).
     withShadow: function (ctx, fn) {
       ctx.save();
       ctx.shadowColor = SHADOW;
@@ -74,7 +69,6 @@
       fn();
       ctx.restore();
     },
-    // Lighten (factor > 1) or darken (factor < 1) a #rrggbb color. Used for
     // 2-tone gradients and tier shading so big flat shapes are never one value.
     shade: function (hex, f) {
       var n = parseInt(hex.slice(1), 16);
@@ -83,9 +77,7 @@
       var b = Math.min(255, Math.max(0, Math.round((n & 255) * f)));
       return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
     },
-    // Hand-lettered text: cream fill, thick brown outline, orange drop shadow.
     // Q7 typography: 0.06em letter spacing, uppercase, middle baseline, integer coords.
-    // opts.noStroke draws dark text on cream with no outline (buttons).
     storyText: function (ctx, text, x, y, size, opts) {
       opts = opts || {};
       ctx.save();

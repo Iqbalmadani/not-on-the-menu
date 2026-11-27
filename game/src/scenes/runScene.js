@@ -9,7 +9,6 @@
   function overlap(a, b) {
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   }
-  // Forgiving collision: shave a few pixels off both boxes so near-misses feel fair.
   function overlapF(a, b, inset) {
     return a.x + inset < b.x + b.w - inset && a.x + a.w - inset > b.x + inset &&
       a.y + inset < b.y + b.h - inset && a.y + a.h - inset > b.y + inset;
@@ -49,7 +48,6 @@
       NOTM.RunScene.run = NOTM.RunScene.createRun(NOTM.G.seed, opts);
       NOTM.Music.start();
     },
-    // ---- update ----
     update: function (dt) {
       var S = NOTM.RunScene;
       var run = S.run;
@@ -69,20 +67,16 @@
         run.paused = !run.paused;
       }
       if (run.paused || run.over) return;
-      // Slow-mo from a close shave stretches this frame's dt.
       var sdt = dt;
       if (run.slowT > 0) { run.slowT -= dt; sdt = dt * 0.4; }
       run.time += sdt;
       run.stats.time = run.time;
-      // Speed ramps with distance; turbo multiplies it.
       var targetSpeed = Math.min(8.5 + run.distance * 0.0045, 19);
       run.speed = targetSpeed * (run.turboT > 0 ? 1.35 : 1);
       run.turboT = Math.max(0, run.turboT - sdt);
-      // Distance + score (1 pt per metre).
       run.distance += run.speed * sdt;
       run.score += run.speed * sdt;
       run.scrollX += run.speed * PX * sdt;
-      // Zone transitions: card + 2 s color-grade crossfade.
       var z = NOTM.Zones.zoneAt(run.distance);
       if (z !== run.zone) {
         run.gradeFrom = run.zone;
@@ -93,26 +87,20 @@
       }
       run.gradeT = Math.min(1, run.gradeT + sdt / 2);
       NOTM.ZoneCard.update(run.zoneCard, sdt);
-      // Meter: clean running recovers it, mud drains it.
       run.meter = Math.min(100, run.meter + 2 * sdt);
-      // Pip is scared (beak open, sweat drop) while a knife telegraph is live.
       run.pip.scared = run.hank.windup > 0;
-      // Pip, Hank, director.
       NOTM.Pip.update(run.pip, run, sdt);
       NOTM.Hank.update(run.hank, run, sdt);
       NOTM.SpawnDirector.update(run, sdt);
       S.moveWorld(run, sdt);
       S.collide(run, sdt);
-      // Particles, texts, shake, hit-stop.
       NOTM.Particles.update(run.particles, sdt);
       NOTM.FloatText.update(run.texts, sdt);
       NOTM.Shake.update(sdt);
       NOTM.HitStop.update(sdt);
       NOTM.Particles.ambient(run.particles, run.zone, sdt, run.rng);
       NOTM.Music.update(sdt, run.speed / 20, run.meter < 30);
-      // Finish line.
       if (run.distance >= NOTM.C.FINISH_M && !run.over) S.finish(run, true);
-      // Status line for playtests.
       var st = document.getElementById('status');
       if (st) st.textContent = 'run score=' + Math.floor(run.score) + ' dist=' + Math.floor(run.distance) +
         ' feathers=' + run.feathers + ' meter=' + Math.floor(run.meter) + ' zone=' + (run.zone + 1);
@@ -157,7 +145,6 @@
       var turbo = run.turboT > 0;
       var inv = pip.invT > 0;
       run.inMud = false;
-      // Obstacles.
       for (var i = run.obstacles.length - 1; i >= 0; i--) {
         var o = run.obstacles[i];
         var ob = NOTM.Obstacles.hitbox(o);
@@ -174,7 +161,6 @@
           if (!inv) S.hit(run, o);
         }
       }
-      // Ovens: body + heat burst.
       for (var j = run.ovens.length - 1; j >= 0; j--) {
         var ov = run.ovens[j];
         var bb = NOTM.Oven.bodyBox(ov);
@@ -184,7 +170,6 @@
           if (!inv) S.hit(run, ov);
         }
       }
-      // Runaway ovens: jump the rolling stove, or smash it with turbo.
       for (var r = run.runaways.length - 1; r >= 0; r--) {
         var ro = run.runaways[r];
         if (overlapF(pb, NOTM.RunawayOven.hitbox(ro), 5)) {
@@ -192,7 +177,6 @@
           if (!inv) S.hit(run, ro);
         }
       }
-      // Knives: hit, or a close shave (within 20 px, no overlap).
       for (var k = run.knives.length - 1; k >= 0; k--) {
         var kn = run.knives[k];
         var kb = NOTM.Knife.hitbox(kn);
@@ -212,7 +196,6 @@
           }
         }
       }
-      // Pickups.
       for (var p = run.pickups.length - 1; p >= 0; p--) {
         var pk = run.pickups[p];
         if (overlap(pb, NOTM.Pickups.hitbox(pk))) {
@@ -242,8 +225,6 @@
         NOTM.FloatText.add(run.texts, run.pip.x, run.pip.y - 90, 'TURBO!', '#E8772E', 30);
         NOTM.SFX.pie();
       } else if (pk.type === 'moustache') {
-        // The gag: Pip wears a fake moustache, Hank stops dead with a "?" and the
-        // HANK-O-METER jumps back — the best screenshot in the game.
         run.moustache = true;
         run.meter = Math.min(100, run.meter + 40);
         run.hank.stopT = 2.5;
@@ -262,7 +243,6 @@
     },
     hit: function (run, obj) {
       var pip = run.pip;
-      // Hit log for tuning: what killed Pip, where, and how many feathers were left.
       run.hitLog = run.hitLog || [];
       run.hitLog.push({
         what: obj.type || (obj.w ? 'oven' : (obj.band ? 'knife-' + obj.band : 'river')),
@@ -307,14 +287,12 @@
       NOTM.Scenes.go(escaped ? 'escaped' : 'caught', stats);
     },
     // Contact shadow: an ellipse on the lane under an entity (Q3). width = sprite
-    // width x .8, height 12 px. alpha scales with altitude for Pip.
     shadow: function (ctx, x, w, alpha) {
       ctx.save();
       ctx.fillStyle = 'rgba(40,20,10,' + (0.35 * (alpha == null ? 1 : alpha)).toFixed(3) + ')';
       ctx.beginPath(); ctx.ellipse(x, GY + 6, w / 2, 6, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     },
-    // ---- draw ----
     draw: function (ctx) {
       var S = NOTM.RunScene;
       var run = S.run;
@@ -328,14 +306,11 @@
       S.drawMid(ctx, run, t);
       S.drawGround(ctx, run, t);
       // Lane scrim (Q4): a calm dark band over y 460-600 so the oven, knife and
-      // corn pop against the busy kitchen wall.
       if (run.zone === 0) {
         ctx.fillStyle = 'rgba(31,42,74,.35)';
         ctx.fillRect(0, 460, 1280, 140);
       }
       // Long shadows (Q5, cornfield only): the low sun is on the RIGHT, so every
-      // silhouette's shadow falls LEFT, sheared and squashed. Drawn under the
-      // entities, on top of the ground.
       if (run.zone === 2) {
         NOTM.Cornfield.longShadow(ctx, run.pip.x, GY, 60, 120);
         NOTM.Cornfield.longShadow(ctx, run.hank.x, GY, 80, 200);
@@ -347,7 +322,6 @@
       }
       // Entities, each with a contact shadow on the lane (Q3) and a sticker outline
       // (Q3) so the characters pop on dark backgrounds. Pip's shadow shrinks and
-      // fades with altitude.
       var i;
       for (i = 0; i < run.pickups.length; i++) {
         S.shadow(ctx, run.pickups[i].x, 27);
@@ -375,7 +349,6 @@
       NOTM.Paper.sticker(function () { NOTM.Pip.draw(ctx, run.pip, run); });
       NOTM.Particles.draw(ctx, run.particles);
       S.drawForeground(ctx, run, t);
-      // Turbo speed lines.
       if (run.turboT > 0) {
         ctx.save();
         ctx.strokeStyle = 'rgba(255,243,214,.5)';
@@ -388,7 +361,6 @@
         ctx.restore();
       }
       ctx.restore();
-      // Color grade crossfade + vignette + danger pulse (screen space, no shake).
       var z = NOTM.Zones[run.zone];
       var prev = NOTM.Zones[run.gradeFrom];
       if (run.gradeT < 1) NOTM.Lighting.grade(ctx, prev.grade, prev.gradeAlpha * (1 - run.gradeT), 'multiply');
@@ -414,7 +386,6 @@
         g.addColorStop(0, zone.skyTop); g.addColorStop(0.55, zone.skyMid); g.addColorStop(1, zone.skyBot);
         ctx.save(); ctx.globalAlpha = alpha;
         ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, GY);
-        // Sun or moon.
         if (run.zone === 3 || zone === NOTM.Zones[3]) {
           ctx.fillStyle = '#FFF3D6';
           ctx.beginPath(); ctx.arc(1080, 130, 52, 0, Math.PI * 2); ctx.fill();
@@ -439,11 +410,8 @@
       var sc = run.scrollX;
       ctx.save();
       if (z === 0) {
-        // Kitchen: the pre-rendered back wall (chalkboard, night window, lamps,
-        // cabinets, shelf, wainscot). Static — the wall is far away.
         NOTM.KitchenBg.draw(ctx);
       } else if (z === 1) {
-        // Barnyard: red barn + windmill.
         ctx.fillStyle = '#7A2A22';
         NOTM.Parallax.tile(ctx, 700, sc * 0.15, function (x) {
           ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, 420); ctx.lineTo(x + 110, 360); ctx.lineTo(x + 220, 420); ctx.lineTo(x + 220, GY); ctx.closePath(); ctx.fill();
@@ -460,7 +428,6 @@
         // Cornfield far field: hazy stalk rows (Q5).
         NOTM.Cornfield.farField(ctx, sc);
       } else {
-        // Forest: pine silhouettes.
         ctx.fillStyle = '#241E3A';
         NOTM.Parallax.tile(ctx, 130, sc * 0.15, function (x) {
           ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x + 30, 380); ctx.lineTo(x + 60, GY); ctx.closePath(); ctx.fill();
@@ -473,10 +440,7 @@
       var sc = run.scrollX;
       ctx.save();
       if (z === 0) {
-        // Kitchen: the back wall is in the pre-rendered backdrop (chalkboard,
-        // window, wainscot). Nothing to tile here.
       } else if (z === 1) {
-        // Wooden fence.
         ctx.fillStyle = '#8A5A3B';
         NOTM.Parallax.tile(ctx, 140, sc * 0.4, function (x) {
           ctx.fillRect(x, 500, 10, 100);
@@ -485,12 +449,9 @@
         });
       } else if (z === 2) {
         // Cornfield mid field: olive-gold stalks with ears behind the lane (Q5),
-        // plus the new scarecrow (burlap head, straw hat, plaid shirt) standing
-        // in the middle distance.
         NOTM.Cornfield.midField(ctx, sc);
         NOTM.Cornfield.scarecrow(ctx, 960 - (sc * 0.4 % 1280), GY, 1);
       } else {
-        // Birch trunks.
         ctx.fillStyle = '#C9C9B8';
         NOTM.Parallax.tile(ctx, 260, sc * 0.4, function (x) {
           ctx.fillRect(x, 300, 16, 300);
@@ -506,7 +467,6 @@
       var sc = run.scrollX;
       ctx.save();
       if (run.zone === 0) {
-        // Teal / cream checkerboard kitchen floor.
         var cell = 64;
         for (var gx = 0; gx < 1280 / cell + 1; gx++) {
           for (var gy = 0; gy < 2; gy++) {
@@ -534,7 +494,6 @@
         ctx.fillRect(0, GY, 1280, 120);
         ctx.fillStyle = z.groundDark;
         ctx.fillRect(0, GY, 1280, 10);
-        // Ground texture dashes scrolling with the world.
         ctx.fillStyle = 'rgba(59,35,20,.25)';
         NOTM.Parallax.tile(ctx, 90, sc, function (x) {
           ctx.fillRect(x, 660, 34, 5);
@@ -550,7 +509,6 @@
       ctx.globalAlpha = 0.9;
       if (z === 0) {
         // Copper pots sweeping past fast (Q4): gradient body, rim ellipse, handle,
-        // white highlight arc — not black ovals.
         var potIdx = 0;
         NOTM.Parallax.tile(ctx, 380, sc * 1.6, function (x) {
           var py = 120 + (potIdx++ % 3) * 40;
@@ -574,11 +532,9 @@
           ctx.beginPath(); ctx.moveTo(x, 720); ctx.lineTo(x + 8, 660); ctx.lineTo(x + 16, 720); ctx.closePath(); ctx.fill();
         });
       } else if (z === 2) {
-        // Cornfield foreground silhouettes: giant stalks arcing in from the
         // corners, center band kept clear (Q5).
         NOTM.Cornfield.foreground(ctx, sc);
       } else {
-        // Pine branches overhead.
         ctx.fillStyle = '#171226';
         NOTM.Parallax.tile(ctx, 300, sc * 1.6, function (x) {
           ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 90, 0); ctx.lineTo(x + 45, 110); ctx.closePath(); ctx.fill();

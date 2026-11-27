@@ -4,7 +4,6 @@
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
-  // Item: {t: type, dx: metres into the chunk, y: 0 ground / 1 mid-air corn line, n: count}
   NOTM.Chunks = {
     kitchen: [
       { len: 6, items: [{ t: 'oven', dx: 0 }] },

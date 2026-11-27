@@ -6,19 +6,15 @@
   var P = null;
   function paper() { if (!P) P = NOTM.Paper; return P; }
   NOTM.Icons = {
-    // Corn ear, 30 px tall: gold cob with 4x6 kernel dots + 2 olive husk leaves.
     cornEar: function (ctx, x, y, s) {
       s = s || 1;
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(s, s);
-      // Husk leaves.
       ctx.fillStyle = '#7A8B3A';
       ctx.beginPath(); ctx.moveTo(-6, 2); ctx.lineTo(-13, 12); ctx.lineTo(-3, 9); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(6, 2); ctx.lineTo(13, 12); ctx.lineTo(3, 9); ctx.closePath(); ctx.fill();
-      // Cob.
       paper().ellipse(ctx, 0, -2, 9, 13, 0, '#F2B33D', 2.5);
-      // 4x6 kernel dots.
       ctx.fillStyle = '#D98E1F';
       for (var r = 0; r < 6; r++) {
         for (var c = 0; c < 4; c++) {
@@ -29,7 +25,6 @@
       }
       ctx.restore();
     },
-    // Pip face, 28 px: blue face, gold beak, red snood, determined brow.
     pipFace: function (ctx, x, y, s) {
       s = s || 1;
       ctx.save();
@@ -49,7 +44,6 @@
       ctx.beginPath(); ctx.moveTo(-8, -10); ctx.lineTo(0, -8); ctx.stroke();
       ctx.restore();
     },
-    // Hank face + straw hat, 28 px: hat brim, face, walrus moustache, red nose.
     hankFace: function (ctx, x, y, s) {
       s = s || 1;
       ctx.save();
@@ -67,7 +61,6 @@
       ctx.beginPath(); ctx.arc(4, -2, 1.4, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     },
-    // Zone medallion symbols, drawn inside a 30 px cream circle.
     stove: function (ctx, x, y) {
       ctx.fillStyle = '#2E2A2A';
       ctx.fillRect(x - 7, y - 5, 14, 11);

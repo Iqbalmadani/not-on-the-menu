@@ -33,7 +33,6 @@
       if (o.roll) o.rot -= (speed * 24 / (o.h / 2)) * dt;
       if (o.type === 'chicken') o.yOff = Math.abs(Math.sin(o.phase)) * -8;
       if (o.type === 'crow') {
-        // Dive from the sky to head height, then cruise left.
         if (o.yOff < -100) o.yOff += 260 * dt;
         else o.yOff = Math.min(20, o.yOff + 40 * dt);
       }
@@ -112,8 +111,6 @@
           break;
         case 'scarecrow':
           // The real scarecrow (Q5): burlap head, straw hat, plaid-patch shirt,
-          // straw tufts at the wrists — not a signpost. Scaled to the obstacle's
-          // 130 px height (the mid-layer set piece is the full 230 px).
           NOTM.Cornfield.scarecrow(ctx, 0, 0, 0.55);
           break;
         case 'pipe':
@@ -149,7 +146,6 @@
           ctx.fillStyle = 'rgba(255,255,255,.4)';
           ctx.beginPath(); ctx.ellipse(-w / 4, -2, 20, 3, 0, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.ellipse(w / 5, -4, 16, 3, 0, 0, Math.PI * 2); ctx.fill();
-          // Stepping stones.
           ctx.fillStyle = '#9A9A8A';
           ctx.beginPath(); ctx.arc(-w / 4, -8, 12, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(w / 4, -8, 12, 0, Math.PI * 2); ctx.fill();
@@ -165,7 +161,6 @@
           break;
         case 'pot': {
           // Ducking pan (Q4): a big copper pot hanging close to the foreground —
-          // bigger and nearer than the background pots, so it reads as a hazard.
           ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4;
           ctx.beginPath(); ctx.moveTo(0, -260); ctx.lineTo(0, -110); ctx.stroke();
           var potG = ctx.createLinearGradient(-w / 2, -110, w / 2, -110);

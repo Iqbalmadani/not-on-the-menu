@@ -26,7 +26,6 @@
         seedAmbient(G.ambientParticles, 24, '#E8772E', 500);
       } else if (shot === 'kitchen') {
         // Q3 staging, left to right: Hank x~220 mid wind-up -> Pip airborne at apex
-        // x~480, tail fan flared -> corn arc -> oven x~860 mid-blast with the cone.
         S.goNow('run');
         var run = NOTM.RunScene.run;
         run.distance = 250; run.zone = 0; run.gradeFrom = 0; run.gradeT = 1;
@@ -45,8 +44,6 @@
         }
       } else if (shot === 'cornfield') {
         // Q3 staging: Pip sliding x~460, knife passing ~12 px above his back at
-        // x~560, CLOSE SHAVE stamp above at y~300, Hank follow-through x~200,
-        // scarecrow silhouetted against the sun x~960, one pumpkin ahead.
         S.goNow('run');
         var run2 = NOTM.RunScene.run;
         run2.distance = 1300; run2.zone = 2; run2.gradeFrom = 2; run2.gradeT = 1;
@@ -57,7 +54,6 @@
         run2.pip.x = 460; run2.pip.state = 'slide'; run2.pip.slideT = 0.4;
         run2.knives.push(NOTM.Knife.create(560, 540, 'head'));
         // Q5 stamp: 56 px, starburst + tilt + scale-pop, 100 px above Pip,
-        // outside the lane (y 400, lane starts at 430).
         NOTM.FloatText.add(run2.texts, run2.pip.x + 60, 400, 'CLOSE SHAVE! +100', '#FFF3D6', 56, { stamp: true, max: 1.2 });
         run2.obstacles.push(NOTM.Obstacles.create('scarecrow', 960, run2.rng));
         run2.obstacles.push(NOTM.Obstacles.create('pumpkin', 1100, run2.rng));

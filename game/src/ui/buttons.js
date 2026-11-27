@@ -33,7 +33,6 @@
           b.action();
         } else if (!m.left) { b.press = false; }
       }
-      // A click is one action even when the frame runs several fixed steps.
       m.clicked = null;
     },
     draw: function (ctx, list) {
@@ -45,12 +44,10 @@
         ctx.translate(cx, cy);
         ctx.scale(s, s);
         ctx.translate(-cx, -cy);
-        // Paper thickness: a 5 px shadow slab under the button.
         NOTM.Paper.rrectPath(ctx, b.x, b.y + 5, b.w, b.h, 14);
         ctx.fillStyle = 'rgba(40,20,10,.45)';
         ctx.fill();
         NOTM.Paper.rrect(ctx, b.x, b.y, b.w, b.h, 14, b.hover ? '#FFE9B8' : '#FFF3D6', 3);
-        // White top highlight, clipped to the button shape.
         ctx.save();
         NOTM.Paper.rrectPath(ctx, b.x, b.y, b.w, b.h, 14);
         ctx.clip();

@@ -25,13 +25,11 @@
         ctx.save();
         ctx.globalAlpha = a;
         if (t.stamp) {
-          // Scale-pop: .6 -> 1.15 -> 1 over the first 0.5 s.
           var p = Math.min(1, t.life / 0.5);
           var sc = p < 0.4 ? 0.6 + (1.15 - 0.6) * (p / 0.4) : 1.15 - 0.15 * ((p - 0.4) / 0.6);
           ctx.translate(t.x, t.y);
           ctx.rotate(-6 * Math.PI / 180);
           ctx.scale(sc, sc);
-          // 10-ray cream starburst behind (alpha .35).
           ctx.fillStyle = 'rgba(255,243,214,.35)';
           ctx.beginPath();
           for (var r = 0; r < 10; r++) {
@@ -44,7 +42,6 @@
             ctx.closePath();
           }
           ctx.fill();
-          // 56 px display font, cream fill, 6 px brown outline, orange drop shadow.
           NOTM.Paper.storyText(ctx, t.text, 0, 0, t.size, { fill: '#FFF3D6', stroke: '#3B2314', strokeW: 6, shadow: '#E8772E' });
         } else {
           NOTM.Paper.storyText(ctx, t.text, t.x, t.y, t.size, { fill: t.color, shadow: 'rgba(59,35,20,.6)' });

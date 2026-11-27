@@ -4,7 +4,6 @@
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
-  // layers: [{rate, draw(ctx, scrollX, zone, t)}]; scrollX is in pixels.
   NOTM.Parallax = {
     draw: function (ctx, layers, scrollX, zone, t) {
       for (var i = 0; i < layers.length; i++) {
@@ -14,7 +13,6 @@
         ctx.restore();
       }
     },
-    // Helper: repeat a drawn shape across the screen with a period, offset by scroll.
     tile: function (ctx, period, scroll, fn) {
       var off = -(scroll % period);
       for (var x = off - period; x < 1280 + period; x += period) fn(x);
