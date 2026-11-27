@@ -6,12 +6,30 @@
   var NOTM = window.NOTM || (window.NOTM = {});
   var OUTLINE = '#3B2314';
   var SHADOW = 'rgba(40,20,10,.35)';
+  var stickerOn = false;
   NOTM.Paper = {
     OUTLINE: OUTLINE,
     SHADOW: SHADOW,
+    // Sticker outline (Q3): wrap a character draw in Paper.sticker and every shape
+    // gets a 5 px cream under-stroke (alpha .9) beneath its 3 px brown outline, so
+    // Pip and Hank pop on dark backgrounds.
+    sticker: function (fn) {
+      stickerOn = true;
+      try { fn(); } finally { stickerOn = false; }
+    },
     // Fill + outline a path the caller has built. lineWidth defaults to 3.
     fillStroke: function (ctx, fill, lw) {
       ctx.fill();
+      if (stickerOn) {
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = (lw || 3) + 5;
+        ctx.strokeStyle = '#FFF3D6';
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.restore();
+      }
       ctx.lineWidth = lw || 3;
       ctx.strokeStyle = OUTLINE;
       ctx.lineJoin = 'round';

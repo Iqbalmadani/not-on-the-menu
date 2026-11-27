@@ -25,28 +25,40 @@
         NOTM.TitleScene.glintT = 2.9; // knife glint about to flash
         seedAmbient(G.ambientParticles, 24, '#E8772E', 500);
       } else if (shot === 'kitchen') {
+        // Q3 staging, left to right: Hank x~220 mid wind-up -> Pip airborne at apex
+        // x~480, tail fan flared -> corn arc -> oven x~860 mid-blast with the cone.
         S.goNow('run');
         var run = NOTM.RunScene.run;
         run.distance = 250; run.zone = 0; run.gradeFrom = 0; run.gradeT = 1;
         run.combo = 3; run.corn = 15; run.score = 640;
-        run.pip.y = 470; run.pip.vy = 0; run.pip.onGround = false; run.pip.state = 'jump';
-        var ov = NOTM.Oven.create(950, run.rng);
-        ov.state = 'burst'; ov.t = 0.1;
-        run.ovens.push(ov);
+        run.meter = 28; // Hank x ~220, fully in frame, never cropped
+        run.hank.x = NOTM.Hank.meterToX(28);
         run.hank.windup = 0.5; run.hank.windupBand = 'head';
-        run.pickups.push(NOTM.Pickups.create('corn', 700, 470));
-        run.pickups.push(NOTM.Pickups.create('corn', 760, 470));
+        run.pip.x = 480; run.pip.y = 349; run.pip.vy = 0; run.pip.onGround = false;
+        run.pip.state = 'glide'; run.pip.glide = true; run.pip.flapT = 0.3;
+        var ov = NOTM.Oven.create(860, run.rng);
+        ov.state = 'burst'; ov.t = 0.3;
+        run.ovens.push(ov);
+        var arcY = [470, 440, 430, 440, 470];
+        for (var ci = 0; ci < 5; ci++) {
+          run.pickups.push(NOTM.Pickups.create('corn', 560 + ci * 60, arcY[ci]));
+        }
       } else if (shot === 'cornfield') {
+        // Q3 staging: Pip sliding x~460, knife passing ~12 px above his back at
+        // x~560, CLOSE SHAVE stamp above at y~300, Hank follow-through x~200,
+        // scarecrow silhouetted against the sun x~960, one pumpkin ahead.
         S.goNow('run');
         var run2 = NOTM.RunScene.run;
         run2.distance = 1300; run2.zone = 2; run2.gradeFrom = 2; run2.gradeT = 1;
         run2.combo = 2; run2.corn = 34; run2.score = 2180;
-        run2.meter = 72; // Hank close enough to read (x ~97), not cut off at the edge
-        run2.hank.x = NOTM.Hank.meterToX(72);
-        run2.pip.state = 'slide'; run2.pip.slideT = 0.4;
-        run2.knives.push(NOTM.Knife.create(370, 560, 'head'));
-        NOTM.FloatText.add(run2.texts, run2.pip.x + 60, run2.pip.y - 110, 'CLOSE SHAVE! +100', '#F2B33D', 26);
-        run2.obstacles.push(NOTM.Obstacles.create('pumpkin', 980, run2.rng));
+        run2.meter = 39; // Hank x ~200, follow-through pose
+        run2.hank.x = NOTM.Hank.meterToX(39);
+        run2.hank.followT = 1;
+        run2.pip.x = 460; run2.pip.state = 'slide'; run2.pip.slideT = 0.4;
+        run2.knives.push(NOTM.Knife.create(560, 540, 'head'));
+        NOTM.FloatText.add(run2.texts, run2.pip.x + 60, 300, 'CLOSE SHAVE! +100', '#F2B33D', 56);
+        run2.obstacles.push(NOTM.Obstacles.create('scarecrow', 960, run2.rng));
+        run2.obstacles.push(NOTM.Obstacles.create('pumpkin', 1100, run2.rng));
       } else if (shot === 'escaped') {
         S.goNow('escaped', { distance: 2000, corn: 47, shaves: 3, time: 128, score: 4720, rank: 'S', newBest: true });
         NOTM.EscapedScene.t = 1.2;

@@ -34,20 +34,25 @@
       } else {
         ctx.rotate(0.7); // stuck at an angle in the dirt
       }
-      // Silver blade with a sweeping white glint, wooden handle.
-      var g = ctx.createLinearGradient(-20, 0, 24, 0);
+      // Silver blade, 100 px long, with a sweeping white glint; wooden handle.
+      var g = ctx.createLinearGradient(-20, 0, 80, 0);
       g.addColorStop(0, '#9AA0AA');
       g.addColorStop(0.6, '#E8ECF2');
       g.addColorStop(1, '#C8CCD4');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.moveTo(-20, -5); ctx.lineTo(18, -4); ctx.lineTo(26, 0); ctx.lineTo(18, 4); ctx.lineTo(-20, 5);
+      ctx.moveTo(-20, -6); ctx.lineTo(74, -5); ctx.lineTo(84, 0); ctx.lineTo(74, 5); ctx.lineTo(-20, 6);
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+      // White glint sweep along the blade's edge.
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-12, -3); ctx.lineTo(68, -2); ctx.stroke();
+      ctx.restore();
       ctx.fillStyle = '#8A5A3B';
-      ctx.fillRect(-32, -5, 13, 10);
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.strokeRect(-32, -5, 13, 10);
+      ctx.fillRect(-38, -6, 18, 12);
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.strokeRect(-38, -6, 18, 12);
       ctx.restore();
     }
   };

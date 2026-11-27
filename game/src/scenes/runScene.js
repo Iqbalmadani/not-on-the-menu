@@ -95,6 +95,8 @@
       NOTM.ZoneCard.update(run.zoneCard, sdt);
       // Meter: clean running recovers it, mud drains it.
       run.meter = Math.min(100, run.meter + 2 * sdt);
+      // Pip is scared (beak open, sweat drop) while a knife telegraph is live.
+      run.pip.scared = run.hank.windup > 0;
       // Pip, Hank, director.
       NOTM.Pip.update(run.pip, run, sdt);
       NOTM.Hank.update(run.hank, run, sdt);
@@ -304,6 +306,14 @@
       NOTM.Music.stop();
       NOTM.Scenes.go(escaped ? 'escaped' : 'caught', stats);
     },
+    // Contact shadow: an ellipse on the lane under an entity (Q3). width = sprite
+    // width x .8, height 12 px. alpha scales with altitude for Pip.
+    shadow: function (ctx, x, w, alpha) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(40,20,10,' + (0.35 * (alpha == null ? 1 : alpha)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.ellipse(x, GY + 6, w / 2, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    },
     // ---- draw ----
     draw: function (ctx) {
       var S = NOTM.RunScene;
@@ -317,15 +327,34 @@
       S.drawFar(ctx, run, t);
       S.drawMid(ctx, run, t);
       S.drawGround(ctx, run, t);
-      // Entities.
+      // Entities, each with a contact shadow on the lane (Q3) and a sticker outline
+      // (Q3) so the characters pop on dark backgrounds. Pip's shadow shrinks and
+      // fades with altitude.
       var i;
-      for (i = 0; i < run.pickups.length; i++) NOTM.Pickups.draw(ctx, run.pickups[i]);
-      for (i = 0; i < run.ovens.length; i++) NOTM.Oven.draw(ctx, run.ovens[i]);
-      for (i = 0; i < run.runaways.length; i++) NOTM.RunawayOven.draw(ctx, run.runaways[i]);
-      for (i = 0; i < run.obstacles.length; i++) NOTM.Obstacles.draw(ctx, run.obstacles[i]);
+      for (i = 0; i < run.pickups.length; i++) {
+        S.shadow(ctx, run.pickups[i].x, 27);
+        NOTM.Paper.sticker(function () { NOTM.Pickups.draw(ctx, run.pickups[i]); });
+      }
+      for (i = 0; i < run.ovens.length; i++) {
+        S.shadow(ctx, run.ovens[i].x, 160);
+        NOTM.Paper.sticker(function () { NOTM.Oven.draw(ctx, run.ovens[i]); });
+      }
+      for (i = 0; i < run.runaways.length; i++) {
+        S.shadow(ctx, run.runaways[i].x, 88);
+        NOTM.Paper.sticker(function () { NOTM.RunawayOven.draw(ctx, run.runaways[i]); });
+      }
+      for (i = 0; i < run.obstacles.length; i++) {
+        var ob = run.obstacles[i];
+        if (ob.type !== 'crow' && ob.type !== 'river') S.shadow(ctx, ob.x, ob.w * 0.8);
+        NOTM.Obstacles.draw(ctx, ob);
+      }
       for (i = 0; i < run.knives.length; i++) NOTM.Knife.draw(ctx, run.knives[i]);
-      NOTM.Hank.draw(ctx, run.hank, run);
-      NOTM.Pip.draw(ctx, run.pip, run);
+      S.shadow(ctx, run.hank.x, 160);
+      NOTM.Paper.sticker(function () { NOTM.Hank.draw(ctx, run.hank, run); });
+      var alt = Math.max(0, GY - run.pip.y);
+      var altF = alt / 251;
+      S.shadow(ctx, run.pip.x, 96 * (1 - altF * 0.5), 1 - altF * 0.6);
+      NOTM.Paper.sticker(function () { NOTM.Pip.draw(ctx, run.pip, run); });
       NOTM.Particles.draw(ctx, run.particles);
       S.drawForeground(ctx, run, t);
       // Turbo speed lines.
@@ -363,10 +392,10 @@
       var z = NOTM.Zones[run.zone];
       var prev = NOTM.Zones[run.gradeFrom];
       function skyFor(zone, alpha) {
-        var g = ctx.createLinearGradient(0, 0, 0, 620);
+        var g = ctx.createLinearGradient(0, 0, 0, GY);
         g.addColorStop(0, zone.skyTop); g.addColorStop(0.55, zone.skyMid); g.addColorStop(1, zone.skyBot);
         ctx.save(); ctx.globalAlpha = alpha;
-        ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 620);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, GY);
         // Sun or moon.
         if (run.zone === 3 || zone === NOTM.Zones[3]) {
           ctx.fillStyle = '#FFF3D6';
@@ -396,7 +425,7 @@
         // Kitchen: night window + rooftops.
         ctx.fillStyle = '#2A2438';
         NOTM.Parallax.tile(ctx, 420, sc * 0.15, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, 620); ctx.lineTo(x, 420); ctx.lineTo(x + 120, 360); ctx.lineTo(x + 240, 420); ctx.lineTo(x + 240, 620); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, 420); ctx.lineTo(x + 120, 360); ctx.lineTo(x + 240, 420); ctx.lineTo(x + 240, GY); ctx.closePath(); ctx.fill();
         });
         ctx.fillStyle = '#FFF3D6';
         ctx.fillRect(880, 180, 90, 120);
@@ -405,7 +434,7 @@
         // Barnyard: red barn + windmill.
         ctx.fillStyle = '#7A2A22';
         NOTM.Parallax.tile(ctx, 700, sc * 0.15, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, 620); ctx.lineTo(x, 420); ctx.lineTo(x + 110, 360); ctx.lineTo(x + 220, 420); ctx.lineTo(x + 220, 620); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, 420); ctx.lineTo(x + 110, 360); ctx.lineTo(x + 220, 420); ctx.lineTo(x + 220, GY); ctx.closePath(); ctx.fill();
         });
         ctx.save();
         ctx.translate(1050 - (sc * 0.1 % 1400), 300);
@@ -419,13 +448,13 @@
         // Cornfield: corn rows on the horizon.
         ctx.fillStyle = '#6B4129';
         NOTM.Parallax.tile(ctx, 60, sc * 0.2, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, 620); ctx.lineTo(x + 8, 500); ctx.lineTo(x + 16, 620); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x + 8, 500); ctx.lineTo(x + 16, GY); ctx.closePath(); ctx.fill();
         });
       } else {
         // Forest: pine silhouettes.
         ctx.fillStyle = '#241E3A';
         NOTM.Parallax.tile(ctx, 130, sc * 0.15, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, 620); ctx.lineTo(x + 30, 380); ctx.lineTo(x + 60, 620); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x + 30, 380); ctx.lineTo(x + 60, GY); ctx.closePath(); ctx.fill();
         });
       }
       ctx.restore();
@@ -446,23 +475,23 @@
         // Wooden fence.
         ctx.fillStyle = '#8A5A3B';
         NOTM.Parallax.tile(ctx, 140, sc * 0.4, function (x) {
-          ctx.fillRect(x, 520, 10, 100);
-          ctx.fillRect(x + 10, 540, 120, 10);
-          ctx.fillRect(x + 10, 580, 120, 10);
+          ctx.fillRect(x, 500, 10, 100);
+          ctx.fillRect(x + 10, 520, 120, 10);
+          ctx.fillRect(x + 10, 560, 120, 10);
         });
       } else if (z === 2) {
         // Scarecrow + fence posts in the middle distance.
         ctx.fillStyle = '#6B4129';
         NOTM.Parallax.tile(ctx, 520, sc * 0.4, function (x) {
-          ctx.fillRect(x, 460, 8, 160);
-          ctx.fillRect(x - 30, 500, 68, 8);
-          ctx.beginPath(); ctx.arc(x + 4, 448, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(x, 440, 8, 160);
+          ctx.fillRect(x - 30, 480, 68, 8);
+          ctx.beginPath(); ctx.arc(x + 4, 428, 14, 0, Math.PI * 2); ctx.fill();
         });
       } else {
         // Birch trunks.
         ctx.fillStyle = '#C9C9B8';
         NOTM.Parallax.tile(ctx, 260, sc * 0.4, function (x) {
-          ctx.fillRect(x, 300, 16, 320);
+          ctx.fillRect(x, 300, 16, 300);
           ctx.fillStyle = '#3B2314';
           ctx.fillRect(x + 3, 380, 10, 4); ctx.fillRect(x + 2, 470, 12, 4);
           ctx.fillStyle = '#C9C9B8';
@@ -481,14 +510,14 @@
           for (var gy = 0; gy < 2; gy++) {
             var px = gx * cell - (sc % cell);
             ctx.fillStyle = (gx + gy) % 2 === 0 ? '#3E8E8A' : '#FFF3D6';
-            ctx.fillRect(px, 620 + gy * 50, cell, 50);
+            ctx.fillRect(px, GY + gy * 50, cell, 50);
           }
         }
       } else {
         ctx.fillStyle = z.ground;
-        ctx.fillRect(0, 620, 1280, 100);
+        ctx.fillRect(0, GY, 1280, 120);
         ctx.fillStyle = z.groundDark;
-        ctx.fillRect(0, 620, 1280, 10);
+        ctx.fillRect(0, GY, 1280, 10);
         // Ground texture dashes scrolling with the world.
         ctx.fillStyle = 'rgba(59,35,20,.25)';
         NOTM.Parallax.tile(ctx, 90, sc, function (x) {

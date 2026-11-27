@@ -3,14 +3,15 @@
 (function () {
   'use strict';
   var NOTM = window.NOTM || (window.NOTM = {});
-  NOTM.C = { GROUND_Y: 620, PX_PER_M: 24, W: 1280, H: 720, FINISH_M: 2000 };
+  NOTM.C = { GROUND_Y: 600, PX_PER_M: 24, W: 1280, H: 720, FINISH_M: 2000 };
   var GRAV = 2200, JUMP_V = -1050, FLAP_V = -820, GLIDE_FALL = 120;
   NOTM.Pip = {
     create: function () {
       return {
-        x: 300, y: NOTM.C.GROUND_Y, vy: 0, onGround: true,
+        x: 420, y: NOTM.C.GROUND_Y, vy: 0, onGround: true,
         state: 'run', jumps: 0, slideT: 0, invT: 0, spinT: 0,
-        squash: 1, phase: 0, flapT: 0, glide: false, stepDust: 0, jumpCut: false
+        squash: 1, phase: 0, flapT: 0, glide: false, stepDust: 0, jumpCut: false,
+        drawScale: 1.7, scared: false
       };
     },
     update: function (pip, run, dt) {
@@ -68,15 +69,20 @@
         if (pip.stepDust <= 0) { NOTM.Particles.dust(run.particles, pip.x - 10, NOTM.C.GROUND_Y, 1); pip.stepDust = 0.22; }
       }
     },
+    // Hitbox: ~80% of the 120 px draw height, so overlaps never look unfair.
     hitbox: function (pip) {
-      if (pip.state === 'slide') return { x: pip.x - 30, y: pip.y - 34, w: 60, h: 34 };
-      return { x: pip.x - 26, y: pip.y - 70, w: 52, h: 70 };
+      if (pip.state === 'slide') return { x: pip.x - 36, y: pip.y - 48, w: 72, h: 48 };
+      return { x: pip.x - 30, y: pip.y - 96, w: 60, h: 96 };
     },
     draw: function (ctx, pip, run) {
       if (pip.invT > 0 && Math.floor(pip.invT * 12) % 2 === 0) return; // hit blink
       var P = NOTM.Paper;
       ctx.save();
       ctx.translate(pip.x, pip.y);
+      // Q3 draw scale: 120 px tall on screen, physics unchanged. The escaped scene
+      // passes drawScale 1 and scales the whole scene itself.
+      var ds = pip.drawScale == null ? 1 : pip.drawScale;
+      ctx.scale(ds, ds);
       if (pip.spinT > 0) ctx.rotate((0.5 - pip.spinT) * 6);
       var sq = pip.squash;
       // Slide flattens the body hard; jumps stretch it.
@@ -129,18 +135,29 @@
       // Snood + wattle, red.
       ctx.beginPath(); ctx.moveTo(14, -58); ctx.quadraticCurveTo(24, -52, 18, -44); ctx.quadraticCurveTo(12, -50, 12, -58);
       ctx.fillStyle = '#D9342B'; P.fillStroke(ctx, '#D9342B', 2);
-      // Beak, gold.
-      P.poly(ctx, [[20, -64], [34, -60], [20, -56]], '#F2B33D', 2);
-      // Big eye with thick brow.
+      // Beak, gold. When scared (a knife telegraph is live) it hangs open.
+      if (pip.scared) {
+        P.poly(ctx, [[20, -66], [34, -62], [20, -58]], '#F2B33D', 2);
+        ctx.fillStyle = '#3B2314';
+        ctx.beginPath(); ctx.ellipse(26, -58, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+        // One sweat drop by the temple.
+        ctx.fillStyle = '#A8C8E0';
+        ctx.beginPath(); ctx.moveTo(26, -82); ctx.quadraticCurveTo(32, -74, 26, -70); ctx.quadraticCurveTo(20, -74, 26, -82); ctx.fill();
+        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        P.poly(ctx, [[20, -64], [34, -60], [20, -56]], '#F2B33D', 2);
+      }
+      // Big eye (radius 9+ px at the 1.7x draw scale), white sclera, pupil glancing
+      // LEFT toward the threat (Hank), thick inward-slanting brow (determined).
       ctx.beginPath(); ctx.arc(8, -66, 6, 0, Math.PI * 2);
       ctx.fillStyle = '#FFF3D6'; ctx.fill();
-      ctx.beginPath(); ctx.arc(10, -66, 3, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(6, -66, 3, 0, Math.PI * 2);
       ctx.fillStyle = '#3B2314'; ctx.fill();
-      ctx.beginPath(); ctx.arc(11, -67, 1.2, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(5, -67, 1.2, 0, Math.PI * 2);
       ctx.fillStyle = '#FFF'; ctx.fill();
       ctx.save();
-      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(0, -76); ctx.lineTo(16, -74); ctx.stroke();
+      ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -78); ctx.lineTo(16, -72); ctx.stroke();
       ctx.restore();
       // Big grin (escaped scene): a wide smile under the beak.
       if (pip.grin) {

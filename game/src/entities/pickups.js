@@ -9,22 +9,27 @@
       return { type: type, x: x, y: y, bob: Math.random() * 6, got: false };
     },
     update: function (p, dt) { p.bob += dt * 4; },
-    hitbox: function (p) { return { x: p.x - 22, y: p.y - 22, w: 44, h: 44 }; },
+    hitbox: function (p) {
+      // Q3: corn is 34 px on screen, so its hitbox is ~80% of that.
+      var s = p.type === 'corn' ? 34 : 44;
+      return { x: p.x - s / 2, y: p.y - s / 2, w: s, h: s };
+    },
     draw: function (ctx, p) {
       var P = NOTM.Paper;
       var bobY = Math.sin(p.bob) * 5;
       ctx.save();
       ctx.translate(p.x, p.y + bobY);
       if (p.type === 'corn') {
-        P.ellipse(ctx, 0, 0, 12, 20, 0.3, '#F2B33D', 2.5);
+        // Q3: 34 px tall ear (was 40).
+        P.ellipse(ctx, 0, 0, 10, 17, 0.3, '#F2B33D', 2.5);
         ctx.save(); ctx.fillStyle = '#D8A020';
         for (var i = -1; i <= 1; i++) for (var j = -2; j <= 2; j++) {
-          ctx.beginPath(); ctx.arc(i * 6, j * 7, 1.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(i * 5, j * 6, 1.4, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
         ctx.fillStyle = '#7A8B3A';
-        ctx.beginPath(); ctx.moveTo(-12, 8); ctx.quadraticCurveTo(-20, 22, -14, 26); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(12, 8); ctx.quadraticCurveTo(20, 22, 14, 26); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-10, 7); ctx.quadraticCurveTo(-17, 19, -12, 22); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(10, 7); ctx.quadraticCurveTo(17, 19, 12, 22); ctx.closePath(); ctx.fill();
       } else if (p.type === 'feather') {
         ctx.save(); ctx.globalAlpha = 0.35 + 0.2 * Math.sin(p.bob * 2);
         P.circle(ctx, 0, 0, 26, '#F2B33D', 0);
