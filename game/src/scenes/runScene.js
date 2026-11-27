@@ -327,6 +327,12 @@
       S.drawFar(ctx, run, t);
       S.drawMid(ctx, run, t);
       S.drawGround(ctx, run, t);
+      // Lane scrim (Q4): a calm dark band over y 460-600 so the oven, knife and
+      // corn pop against the busy kitchen wall.
+      if (run.zone === 0) {
+        ctx.fillStyle = 'rgba(31,42,74,.35)';
+        ctx.fillRect(0, 460, 1280, 140);
+      }
       // Entities, each with a contact shadow on the lane (Q3) and a sticker outline
       // (Q3) so the characters pop on dark backgrounds. Pip's shadow shrinks and
       // fades with altitude.
@@ -422,14 +428,9 @@
       var sc = run.scrollX;
       ctx.save();
       if (z === 0) {
-        // Kitchen: night window + rooftops.
-        ctx.fillStyle = '#2A2438';
-        NOTM.Parallax.tile(ctx, 420, sc * 0.15, function (x) {
-          ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, 420); ctx.lineTo(x + 120, 360); ctx.lineTo(x + 240, 420); ctx.lineTo(x + 240, GY); ctx.closePath(); ctx.fill();
-        });
-        ctx.fillStyle = '#FFF3D6';
-        ctx.fillRect(880, 180, 90, 120);
-        ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.strokeRect(880, 180, 90, 120);
+        // Kitchen: the pre-rendered back wall (chalkboard, night window, lamps,
+        // cabinets, shelf, wainscot). Static — the wall is far away.
+        NOTM.KitchenBg.draw(ctx);
       } else if (z === 1) {
         // Barnyard: red barn + windmill.
         ctx.fillStyle = '#7A2A22';
@@ -464,13 +465,8 @@
       var sc = run.scrollX;
       ctx.save();
       if (z === 0) {
-        // Wallpaper band with leaf motif.
-        ctx.fillStyle = '#5B3A4A';
-        ctx.fillRect(0, 330, 1280, 90);
-        ctx.fillStyle = '#7A8B3A';
-        NOTM.Parallax.tile(ctx, 110, sc * 0.4, function (x) {
-          ctx.beginPath(); ctx.ellipse(x, 375, 14, 8, 0.5, 0, Math.PI * 2); ctx.fill();
-        });
+        // Kitchen: the back wall is in the pre-rendered backdrop (chalkboard,
+        // window, wainscot). Nothing to tile here.
       } else if (z === 1) {
         // Wooden fence.
         ctx.fillStyle = '#8A5A3B';
@@ -533,11 +529,24 @@
       ctx.save();
       ctx.globalAlpha = 0.9;
       if (z === 0) {
-        // Hanging pots sweeping past fast.
-        ctx.fillStyle = '#241E2E';
+        // Copper pots sweeping past fast (Q4): gradient body, rim ellipse, handle,
+        // white highlight arc — not black ovals.
+        var potIdx = 0;
         NOTM.Parallax.tile(ctx, 380, sc * 1.6, function (x) {
-          ctx.fillRect(x, 0, 4, 120);
-          ctx.beginPath(); ctx.ellipse(x + 2, 150, 30, 22, 0, 0, Math.PI * 2); ctx.fill();
+          var py = 120 + (potIdx++ % 3) * 40;
+          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x + 2, 0); ctx.lineTo(x + 2, py - 20); ctx.stroke();
+          var pg = ctx.createLinearGradient(x - 28, py, x + 28, py);
+          pg.addColorStop(0, '#C9773A'); pg.addColorStop(1, '#8A4B24');
+          ctx.fillStyle = pg;
+          ctx.beginPath(); ctx.ellipse(x + 2, py, 30, 22, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = '#8A4B24';
+          ctx.beginPath(); ctx.ellipse(x + 2, py - 16, 26, 7, 0, 0, Math.PI); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(x + 2, py, 22, -2.4, -1.2); ctx.stroke();
+          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x + 30, py - 6); ctx.quadraticCurveTo(x + 44, py, x + 30, py + 8); ctx.stroke();
         });
       } else if (z === 1) {
         ctx.fillStyle = '#5E7A2A';

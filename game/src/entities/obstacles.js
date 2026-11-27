@@ -19,7 +19,7 @@
     log:       { w: 130, h: 50, kind: 'jump' },
     river:     { w: 200, h: 20, kind: 'river' },
     roots:     { w: 80, h: 40, kind: 'jump' },
-    pot:       { w: 70, h: 120, kind: 'slide' }
+    pot:       { w: 90, h: 140, kind: 'slide' }
   };
   NOTM.Obstacles = {
     defs: DEFS,
@@ -166,13 +166,24 @@
           ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.quadraticCurveTo(-w / 4, -h, 0, -h / 2); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.quadraticCurveTo(w / 4, -h - 6, 0, -h / 2); ctx.stroke();
           break;
-        case 'pot':
-          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(0, -240); ctx.lineTo(0, -110); ctx.stroke();
-          P.ellipse(ctx, 0, -84, 38, 26, 0, '#3D5A80', 3);
-          ctx.fillStyle = '#2E2A2A';
-          ctx.beginPath(); ctx.ellipse(0, -102, 30, 8, 0, 0, Math.PI); ctx.fill();
+        case 'pot': {
+          // Ducking pan (Q4): a big copper pot hanging close to the foreground —
+          // bigger and nearer than the background pots, so it reads as a hazard.
+          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(0, -260); ctx.lineTo(0, -110); ctx.stroke();
+          var potG = ctx.createLinearGradient(-w / 2, -110, w / 2, -110);
+          potG.addColorStop(0, '#C9773A'); potG.addColorStop(1, '#8A4B24');
+          ctx.fillStyle = potG;
+          ctx.beginPath(); ctx.ellipse(0, -70, w / 2, 40, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.fillStyle = '#5A3418';
+          ctx.beginPath(); ctx.ellipse(0, -104, w / 2 - 8, 10, 0, 0, Math.PI); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(0, -70, w / 2 - 10, -2.5, -1.1); ctx.stroke();
+          ctx.strokeStyle = '#3B2314'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(w / 2, -80); ctx.quadraticCurveTo(w / 2 + 18, -70, w / 2, -58); ctx.stroke();
           break;
+        }
         default:
           break;
       }
